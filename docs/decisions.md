@@ -532,8 +532,8 @@ checking nothing else needed it, `qwen3.6:27b-coding-mxfp8`. `roles/facts.md` no
 ### 2026-12-08: from-scratch is now main
 
 The user made the rebuild the main branch: `main` fast-forwarded from `3766f12`
-(the old attempt's last commit) to `from-scratch`. Since 2026-12-17 that history lives only in the owner's private
-archive repo; this repo starts from one clean commit.
+(the old attempt's last commit) to `from-scratch`. Since 2026-12-17 that history is only in the owner's local copy
+(the GitHub archive was deleted); this repo starts from one clean commit.
 
 ### 2026-12-08: The control room starts at boot, with no login
 The user: the Mac is a headless server, so nothing should wait for a desktop login. The service moves from
@@ -621,3 +621,5 @@ until a fresh launcher (`launcher.py request` on the run) picks it up. Left alon
   history wouldn't hide it: its 69 pull requests keep the old commits reachable on GitHub. So the old repo was renamed
   `ceres-archive` (private, full history, the old attempt included) and `ceres` starts from one commit of the current
   files, authored with the GitHub noreply address. Commits here use that address from now on.
+- **2026-12-17: `ceres-archive` deleted from GitHub (the user).** The old history now exists only in the owner's local
+  clone (`archive-main`); its pull requests are gone.

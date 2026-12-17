@@ -26,8 +26,8 @@ Not this:
 
 # The old attempt
 
-The previous attempt is not in this repo: it is kept in the owner's private archive repo (`main` up to
-`3766f12`), with this repo's history before it went public. It is not what we are building: its design,
+The previous attempt is not in this repo: it survives only in the owner's local copy of the
+old history (`main` up to `3766f12`). It is not what we are building: its design,
 structure and conventions are not the spec. Borrow a concept only when it fits
 and say in one line what you took and why; treat its code as unvetted.
 
