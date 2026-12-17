@@ -1,0 +1,14 @@
+cdbcaccd243df2d2f84012e135131d8fbeb69171
+WS_PRESENT
+waited_half_seconds=1
+
+> arena@1.0.0 start
+> node server/index.js
+
+Arena server on port 8080, round 180 s, time scale 1, map arena1
+Client: http://localhost:8080/
+Editor: http://localhost:8080/editor
+READY
+A1_OK
+client_http=200
+editor_http=200

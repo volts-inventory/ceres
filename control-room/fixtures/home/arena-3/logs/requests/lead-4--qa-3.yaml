@@ -1,0 +1,22 @@
+role: library/roles/qa.yaml
+model: claude-sonnet-5-5
+budget_usd: 3
+continue_from: qa-2
+task_type: fix-tests
+reason: |
+  Test defect reported against tests-2, routed to QA (steward-1 step 2: test issues go to QA, not the builder). continue_from qa-2 keeps QA's context and stays blind to code; qa-2 used $1.44.
+prompt: |
+  One of your tests-2 tests is flaky for a reason in the test, not the product. Please fix it in /aule/artifacts/tests/ and record the change (bump to tests-3 in the tests README/changelog as you did before).
+
+  Test: 06-tag "[C24] a player more than 1 tile away is never tagged" (fails with "no tag at 48 px" in about half of runs).
+  Report (from a run against the product): the test walks It in a straight line from its spawn to (target.x - 48, target.y).
+  The map's spawns are tiles (2,2) and (26,9). When the randomly chosen It is the player at (26,9), i.e. pixel (848,304),
+  and the target sits at (80,80), the straight line to (32,80) passes about 29.5 px from the target - a genuine contact
+  under the 32 px rule (C24), so the server tags on the way. Observed: It at (102.3,99.3), target (80,80) at the tag.
+  When It starts at (80,80) the test passes.
+
+  Fix so the path never comes within 32 px of the target before It stops 48 px away (e.g. route via a waypoint that keeps
+  distance > 1 tile, approach along the same row, or choose spawn positions in a row). Check the other tag/contact tests
+  (06, and any test that walks one player toward another) for the same straight-line hazard and fix those too.
+  Don't change what the tests assert about the product; don't loosen thresholds. Keep everything else unchanged.
+  End with a short list of files changed.

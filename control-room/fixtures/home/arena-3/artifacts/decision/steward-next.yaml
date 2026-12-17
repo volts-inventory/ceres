@@ -1,0 +1,8 @@
+kind: decision
+id: steward-next
+role: steward
+session: steward-5
+after:
+  builds: 1
+  spent_usd: 6
+  minutes: 50

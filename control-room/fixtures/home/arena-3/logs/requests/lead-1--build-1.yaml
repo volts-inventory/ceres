@@ -1,0 +1,32 @@
+role: library/seed/main-builder.yaml
+model: claude-opus-5-5
+budget_usd: 15
+task_type: build-product
+repo: arena
+ref: main
+after_sessions: [qa-1]
+reason: |
+  Floor step 4, practice v3 shape: one main builder owns the product. Opus: arena-1 solo-1 (opus) built the
+  whole game for $3.88 of $15 in 21 min with cleaner code; build-product sonnet has 7 rework vs 6 held
+  (records/table.md). $15 = session cap; unspent returns. Waits for qa-1 so it can implement
+  artifacts/tests/INTERFACE.md and run the tests before ending.
+prompt: |
+  You are the main builder for run "arena". Build the whole product in /aule/repo (repo `arena`, empty):
+  a browser multiplayer It-tag arena game for 2-8 players, run locally - server-authoritative Node server
+  (HTTP + WebSocket on one port), browser client, level editor, maps, lag-simulation tool, README.
+
+  Read artifacts/idea/idea.md, artifacts/criteria-ledger-final/ledger.md (frozen; every criterion counts),
+  and artifacts/tests/ (QA's black-box tests, README.md and INTERFACE.md). Implement INTERFACE.md exactly:
+  the tests depend on it. If INTERFACE.md contradicts the ledger, follow the ledger and say so in your notes.
+
+  Requirements that are easy to miss:
+  - Must install and run with no network (criteria 5, 54): no CDN; keep dependencies to a minimum and commit
+    any you need (e.g. vendor `ws` under the repo, or implement the WebSocket server on Node's http upgrade)
+    so a fresh clone runs `npm start` and `npm test` offline without `npm install` fetching anything.
+  - Untrusted input: validate every client message (forged state, 1 MB frames, non-JSON, flooding, oversize
+    vectors), map names (`[a-z0-9_-]{1,32}`, no path traversal), and map files.
+  - Client prediction + interpolation must make criterion 47 hold at 100 ms RTT; debug readout 7a.
+  - `npm test` must run your own tests plus QA's tests (copy QA's tests in as their README says; never edit them).
+  Commit on branch main (`git checkout -B main`). Before ending, run QA's tests and report in your final
+  message which pass and which fail, with the command and output. Write artifacts/build-notes/round-1.md
+  (what you built, how to run it, criteria you believe hold and how you checked, what is missing, commit sha).

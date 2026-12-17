@@ -1,0 +1,37 @@
+role: library/roles/qa.yaml
+model: claude-sonnet-5-5
+budget_usd: 5
+task_type: write-tests
+reason: |
+  Floor step 3 (tests from criteria, blind to code). Sonnet: arena-1 qa-1 sonnet write-tests cost $1.56 of $5 in 9 min
+  (records/sessions.jsonl); this ledger is larger, so same $5 ceiling. See artifacts/org/org.md.
+prompt: |
+  You are QA for run "arena": a browser multiplayer It-tag game (Node server, HTTP + WebSocket on one port,
+  browser client, level editor). No code exists yet; a main builder starts after you and will make its
+  product pass your tests, so your tests also define the few interface details the ledger leaves open.
+
+  Read artifacts/criteria-ledger-final/ledger.md (frozen, approved) and artifacts/brief/brief.md.
+  Write executable black-box tests in artifacts/tests/ for every criterion that can be checked
+  automatically (process start/exit and output, PORT, busy port, /health, /, /editor, map files and validation,
+  --map / MAP / ROUND_SECONDS, editor save HTTP API incl. `../evil` -> 400, WebSocket join/full/9th refusal,
+  names and duplicates, movement speed and diagonals from server snapshots, walls and edges, forged and
+  malformed messages, input flooding, tick rate and snapshot rate, countdown and round flow (use
+  ROUND_SECONDS=30 to keep it short), It/tag/no-tag-back, scoring, reconnect token and grace, lag tool
+  existence, clean shutdown on SIGINT, offline). List the criteria you leave to manual/browser checks and why.
+
+  Constraints:
+  - Plain Node 22 only: `node:test`, `node:assert`, global `fetch` and global `WebSocket`. No npm deps,
+    no browser automation. Tests must run with no network and finish in under ~5 minutes total.
+  - Tests start the product as a child process with `npm start` (plus `-- --map X` / env vars) in the repo
+    root, on random free ports, and kill it afterwards.
+  - Where the ledger leaves an interface detail open (WebSocket message shapes beyond the ledger's examples,
+    the snapshot fields, the editor save/list/load HTTP endpoints, how a reconnect token is sent, the lag tool
+    command), choose the simplest reasonable form and write it down in artifacts/tests/INTERFACE.md, which the
+    builder will implement exactly. Keep it short and concrete (each message as a JSON example).
+    Keep the tests consistent with what the ledger fixes (e.g. `{"type":"error","code":"full"}`, /health fields,
+    `maps/<name>.json` format in criterion 39).
+  - artifacts/tests/README.md: how to copy the tests into the repo (target path, e.g. `test/qa/`) and the
+    exact command to run them (e.g. `node --test test/qa/`), and the criterion each test file covers.
+  - Before ending, dry-run your tests (e.g. against no product: they must load and fail for the right reason,
+    not with syntax errors). You have no repo; run them in a scratch directory with a stub if useful.
+  Done: tests, INTERFACE.md and README.md written in artifacts/tests/, with a list of uncovered criteria.

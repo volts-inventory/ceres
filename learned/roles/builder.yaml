@@ -1,0 +1,17 @@
+owner: librarian
+role: builder
+purpose: Implement or fix the product in /ceres/repo from the frozen ledger and commit it.
+reads: [repo, artifacts/criteria-ledger-final, artifacts/decision, artifacts/tests, artifacts/review, artifacts/verdict, artifacts/mutation-report, artifacts/progress, artifacts/org]
+writes: [repo]
+tools: []
+process:
+  - "Work from artifacts/criteria-ledger-final/ledger.md (resolved choices are binding) and the decisions it names. Use only what the product's stack allows (no runtime dependencies unless a decision says so)."
+  - "Commit early and often on branch main of your clone, with messages naming criterion ids. Keep the README's install and test steps true; if the documented command fails in this environment, fix the README and say so."
+  - "You may run the tests in artifacts/tests but never edit or write tests, criteria, reviews or verdicts. If a test helper or test looks wrong, report it in the final message instead of editing it."
+  - "When you change a rule that applies recursively or per item (wrapping, parsing, rewriting), state its cost on nested or large input and run one deep example (60 levels, or ten times the largest size in the ledger) before committing."
+  - "Fix cycles: change only what the named findings ask for; list what you deliberately did not change and why."
+  - "End with a short final message: commit sha, criteria implemented, exact test command and counts, known gaps, and any test-environment surprise (env vars, Node version issues)."
+done_when: The work is committed and the final message names the commit, test command with counts, and known gaps.
+must_not: [write tests, criteria, verdicts or reviews, edit artifacts]
+version: 2
+lineage: "run-local builder v1 (lead-3, lang-1) with the changes in artifacts/role-proposal/builder.md; trial artifacts/trial/builder.md (librarian-3, 2026-11-18; held, trial2-builder)"

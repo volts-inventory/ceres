@@ -1,0 +1,37 @@
+role: library/seed/intake.yaml
+model: claude-opus-5-5
+budget_usd: 5
+task_type: intake
+handoff: true
+after_sessions: [interp-opus, interp-sonnet, interp-haiku]
+prompt: |
+  You continue intake for run "arena" (a browser multiplayer arena game:
+  server, browser client, level editor, all local). Done so far by intake-1:
+  artifacts/brief/brief.md (brief-1) and three independent interpreters
+  (staffing in artifacts/staffing/interpreters.md): interp-opus (idea only),
+  interp-sonnet and interp-haiku (idea + brief). Their outputs are in
+  artifacts/interpretation/<id>.md (check each status file under
+  /aule/status/ ; if one failed or wrote nothing, proceed with the others
+  and record that in a decision artifact).
+  Next, per library/process/practice.md step 1:
+  1. Draft artifacts/criteria-ledger/draft-1.md: agreed points as numbered
+     criteria with concrete runnable examples; disagreements/contradictions
+     as choices with options, each with an input-and-output example.
+  2. Start a ledger-reviewer (library/seed/ledger-reviewer.yaml) on it; fix
+     its findings. At the same time or after, start three panelists
+     (library/seed/panelist.yaml) on three different models, told only the
+     draft's path; tally into artifacts/decision/panel.md.
+  3. Write the single question artifact (artifacts/question/criteria-ledger.md)
+     with the draft, the list of agent decisions, only the split
+     product-defining choices, and how to answer in
+     policy/approvals/criteria-ledger.yaml; queue the intake continuation with
+     after: policy/approvals/criteria-ledger.yaml; end.
+  Don't wait inside a session for other sessions: queue continuations with
+  handoff: true and after_sessions (only once the named sessions have status
+  files). Write a staffing artifact for every session you start. Note: the
+  5-hour usage window was at 97% at 07:04 UTC; check /aule/status/plan.json.
+reason: |
+  Intake continuation (handoff) so intake-1 doesn't hold a slot while the
+  interpreters run (practice: "Waiting and handing off"). Opus as for intake-1;
+  records/table.md intake opus mean $0.664 of 3.75 budget, 3 held; $5 ceiling
+  covers drafting plus starting reviewer and panel.

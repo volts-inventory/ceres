@@ -1,0 +1,7 @@
+role: library/seed/panelist.yaml
+model: claude-sonnet-5-5
+budget_usd: 0.6
+task_type: panel-vote
+reason: "Seed panelist per practice v13 step 1, three different models. records/table.md panel-vote sonnet: 10 sessions, 0 rework; budget set near 2-4x the mean."
+prompt: |
+  Vote on every open choice (CH-1 to CH-18, section Z) in the draft ledger artifacts/criteria-ledger/draft-1.md.

@@ -1,0 +1,50 @@
+role: library/seed/intake.yaml
+model: claude-opus-5-5
+budget_usd: 3.0
+task_type: intake-ledger
+handoff: true
+after_sessions: [ledger-review-1]
+prompt: |
+  You continue intake for run "arena" (browser multiplayer arena game: server,
+  browser client, level editor, all local). State, from intake-2:
+  - Brief: artifacts/brief/brief.md. Interpretations (all three finished):
+    artifacts/interpretation/interp-{opus,sonnet,haiku}.md.
+  - Draft ledger: artifacts/criteria-ledger/draft-1.md (55 criteria, choices
+    C1-C11). Agent decisions behind it: artifacts/decision/ledger-draft-1.md.
+  - Panel already voted on draft-1 and is tallied in artifacts/decision/panel.md:
+    decided by majority C1a C2a C3a C5a C6a C8b C9a C10a C11a; left to the user
+    (split and majority product-defining): C4 (map selection) and C7 (fewer spawns
+    than players). Staffing so far: artifacts/staffing/interpreters.md and
+    artifacts/staffing/ledger-checks.md.
+  - The ledger-reviewer ledger-review-1 (sonnet) has ended; its review is
+    artifacts/review/ledger-1.md (if your role cannot read artifacts/review, its
+    final message is in /aule/status/ledger-review-1.json, field "final").
+  Your steps:
+  1. Fix the review's findings in a new draft artifacts/criteria-ledger/draft-2.md
+     (keep draft-1 unchanged; record in a decision artifact which findings you
+     applied, which you rejected and why). Apply the panel's decided picks into
+     draft-2 as criteria (so only C4 and C7 stay open). If a fix changes the
+     options of C4 or C7, or creates a new real disagreement that is
+     product-defining, note it; you may run one more small panel only for a new
+     choice (library/seed/panelist.yaml, three models), else don't re-vote.
+  2. Write the single question artifact artifacts/question/criteria-ledger.md:
+     the path of draft-2, the short list of what agents decided (decision
+     artifacts + panel), only the choices left to the user (C4, C7, plus any new
+     split product-defining one) with their input-and-output examples and the
+     panel's majority as default, and how to answer: the user writes
+     policy/approvals/criteria-ledger.yaml, e.g.
+       approve: true
+       C4: a
+       C7: a
+       notes: ""   # optional changes
+  3. Queue the intake continuation: a request for library/seed/intake.yaml
+     (claude-opus-5-5, ~$3) with after: policy/approvals/criteria-ledger.yaml and a
+     prompt naming draft-2 and the question, telling it to write
+     artifacts/criteria-ledger-final/ledger.md (draft-2 with the user's picks
+     applied exactly, naming draft and approval) and then start the lead. Write a
+     staffing artifact for every session you start. Then end.
+  Check /aule/status/plan.json before starting sessions.
+reason: |
+  Handoff so intake-2 doesn't wait in-session for the ledger reviewer (user
+  instruction and practice "Waiting and handing off"). Opus as the draft's author;
+  records/table.md intake-ledger opus mean $0.628 of $3.17, 3 held. $3 ceiling.

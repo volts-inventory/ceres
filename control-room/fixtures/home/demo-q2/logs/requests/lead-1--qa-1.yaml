@@ -1,0 +1,32 @@
+role: library/roles/qa.yaml
+model: claude-sonnet-5-5
+budget_usd: 6
+task_type: write-tests
+toolchain: arena-node
+reason: "Tests from criteria, blind to code, in parallel with build-1 (practice v6). Sonnet: arena-9 qa-1 sonnet $2.45 held after cheap repairs; fix-tests sonnet held 5/6 rated (records/table.md). $6 since this ledger has ~55 rows."
+prompt: |
+  You are QA for a browser arena game (server + browser client + level editor, 2-8 players, LAN). Write black-box tests
+  from the criteria, never from product code (you have none). A builder is building the product in parallel.
+
+  Read:
+  - artifacts/criteria-ledger-final/ledger.md - the frozen criteria, rows A1-I14 with examples.
+  - artifacts/decision/contract-1.md - the lead's contract (copy of artifacts/contract/contract-1.md): commands, flags,
+    `READY` line, HTTP API and status codes, WebSocket JSON protocol, TIME_SCALE, DOM ids, window.__arena debug hook,
+    TRUST_TEST_ADDR/X-Test-Addr for multi-address tests, response-time sums.
+
+  Write artifacts/tests/ (kind tests, id, role, session, ledger ref in a README.md there):
+  - A focused set: each row's examples and limits, not every variation. Files grouped so a fast set and a slow set can
+    run as separate commands: `node /aule/tests/run.js fast` and `node /aule/tests/run.js slow` run from the
+    product clone root (the tests folder is mounted read-only at /aule/tests; the product is the cwd). Each test
+    prints one line `PASS <row> <name>` or `FAIL <row> <name>: <reason with measured value>`; exit code 0 only if all pass.
+  - Start the product yourself per test file: `node server/index.js --port <free port>` with flags/env from the
+    contract; wait for `READY`; kill it after. Use TIME_SCALE for long timers but run one test per timing rule
+    (B5, D2, E1, F1) at TIME_SCALE=1. Movement, tag and lag rows (C1, H1-H7) at TIME_SCALE=1, lag rows with
+    `--simulate-lag 150`. Timing assertions fail under a 10% margin of the ledger limit (practice v6).
+  - Browser tests use playwright-core with executablePath process.env.CHROMIUM_PATH (headless), required via NODE_PATH.
+    WebSocket/abuse tests use `ws` or raw `net` sockets. No network beyond localhost.
+  - Also write a small stand-in server (artifacts/tests/standin/) from the contract only, and dry-run your suite against
+    it to check the tests load and fail for the right reason. You cannot run jobs: run it yourself in a /tmp copy.
+    Tests that never ran are drafts; say in README which ran against the stand-in and their result.
+  Keep each suite command under ~10 minutes wall. Do not read or guess product code. End with a summary of files,
+  rows covered and any row you could not test black-box (say why).

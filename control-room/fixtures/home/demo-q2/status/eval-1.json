@@ -1,0 +1,19 @@
+{
+  "state": "running",
+  "started_at": 1795145974.9057631,
+  "parent": "lead-4",
+  "depth": 4,
+  "team": "run",
+  "role": "library/roles/evaluator.yaml",
+  "model": "claude-sonnet-5-5",
+  "image": "aule-tc-arena-node:f7e89948fa54c1e1",
+  "budget_usd": 5.0,
+  "reason": "handoff lead-3 step 3, practice v12 (full-ledger verdict for the merge candidate); sonnet per org-1 evaluator row; $5 per handoff; eval-brief-1 (opus) used $1.49 of $3. See artifacts/staffing/eval-1.md",
+  "repo": "arena",
+  "repo_mode": "read",
+  "ref": "build-2/main",
+  "read_repos": null,
+  "claude_session": "54e838ca-dcdd-4761-9715-0daa81528557",
+  "continues": null,
+  "consults": null
+}

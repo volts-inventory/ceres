@@ -1,0 +1,400 @@
+
+> arena@1.0.0 test
+> node --test "test/unit/*.test.mjs" "test/browser/*.test.mjs" "test/qa/*.test.mjs"
+
+TAP version 13
+# Subtest: browser: game page, HUD, canvas, debug overlay, editor painting/undo/save/overwrite
+ok 1 - browser: game page, HUD, canvas, debug overlay, editor painting/undo/save/overwrite # SKIP playwright-core not found (set NODE_PATH)
+  ---
+  duration_ms: 0.836133
+  type: 'test'
+  ...
+# Subtest: [C1,C6] npm start prints URL + map within 10 s, serves HTML on /, /health fields
+ok 2 - [C1,C6] npm start prints URL + map within 10 s, serves HTML on /, /health fields
+  ---
+  duration_ms: 1807.490976
+  type: 'test'
+  ...
+# Subtest: [C6,C36] /health tick advances at tickRate (10 s apart, ±5%)
+ok 3 - [C6,C36] /health tick advances at tickRate (10 s apart, ±5%)
+  ---
+  duration_ms: 10118.036266
+  type: 'test'
+  ...
+# Subtest: [C3,C5] / has a name box and Join; /editor serves the editor; no external URLs
+ok 4 - [C3,C5] / has a name box and Join; /editor serves the editor; no external URLs
+  ---
+  duration_ms: 119.171997
+  type: 'test'
+  ...
+# Subtest: [C2] PORT env selects the port and is printed
+ok 5 - [C2] PORT env selects the port and is printed
+  ---
+  duration_ms: 112.83794
+  type: 'test'
+  ...
+# Subtest: [C2] busy port: exits non-zero within 5 s naming the port
+ok 6 - [C2] busy port: exits non-zero within 5 s naming the port
+  ---
+  duration_ms: 79.955434
+  type: 'test'
+  ...
+# Subtest: [C4] LAN URL printed and reachable on the LAN address
+ok 7 - [C4] LAN URL printed and reachable on the LAN address # SKIP no non-loopback IPv4 address on this machine
+  ---
+  duration_ms: 0.293461
+  type: 'test'
+  ...
+# Subtest: [C7] SIGINT: closes sockets and exits 0 within 3 s
+ok 8 - [C7] SIGINT: closes sockets and exits 0 within 3 s
+  ---
+  duration_ms: 217.094678
+  type: 'test'
+  ...
+# Subtest: [C28] ROUND_SECONDS outside 30..600 or non-numeric is rejected at start
+ok 9 - [C28] ROUND_SECONDS outside 30..600 or non-numeric is rejected at start
+  ---
+  duration_ms: 486.046534
+  type: 'test'
+  ...
+# Subtest: [C43] bundled default map ships and is valid
+ok 10 - [C43] bundled default map ships and is valid
+  ---
+  duration_ms: 0.38242
+  type: 'test'
+  ...
+# Subtest: [C39,C45,C55,C7a] README documents the required things
+ok 11 - [C39,C45,C55,C7a] README documents the required things
+  ---
+  duration_ms: 0.444462
+  type: 'test'
+  ...
+# Subtest: [C38,C40] editor save API: save, list, load, overwrite
+ok 12 - [C38,C40] editor save API: save, list, load, overwrite
+  ---
+  duration_ms: 172.27727
+  type: 'test'
+  ...
+# Subtest: [C38] unsafe / invalid names are refused with 400 and write nothing
+ok 13 - [C38] unsafe / invalid names are refused with 400 and write nothing
+  ---
+  duration_ms: 230.693425
+  type: 'test'
+  ...
+# Subtest: [C41,C38] editor save refuses invalid maps with reasons and writes nothing
+ok 14 - [C41,C38] editor save refuses invalid maps with reasons and writes nothing
+  ---
+  duration_ms: 134.86089
+  type: 'test'
+  ...
+# Subtest: [C41] --map with invalid JSON exits non-zero with the reason; missing map too
+ok 15 - [C41] --map with invalid JSON exits non-zero with the reason; missing map too
+  ---
+  duration_ms: 240.536807
+  type: 'test'
+  ...
+# Subtest: [C41] invalid file merely present in maps/ is skipped with a log line; server keeps running
+ok 16 - [C41] invalid file merely present in maps/ is skipped with a log line; server keeps running
+  ---
+  duration_ms: 115.262003
+  type: 'test'
+  ...
+# Subtest: [C39,C42] hand-written map loads via --map; start line, /health, arena tile for tile, spawns
+ok 17 - [C39,C42] hand-written map loads via --map; start line, /health, arena tile for tile, spawns
+  ---
+  duration_ms: 3132.282742
+  type: 'test'
+  ...
+# Subtest: [C39,C42] hand-written map loads via MAP env; start line, /health, arena tile for tile, spawns
+ok 18 - [C39,C42] hand-written map loads via MAP env; start line, /health, arena tile for tile, spawns
+  ---
+  duration_ms: 3257.10379
+  type: 'test'
+  ...
+# Subtest: [C42] changing map means restarting: two servers, two maps
+ok 19 - [C42] changing map means restarting: two servers, two maps
+  ---
+  duration_ms: 224.919665
+  type: 'test'
+  ...
+# Subtest: [C38->C42] a map saved through the editor API can be played after restart
+ok 20 - [C38->C42] a map saved through the editor API can be played after restart
+  ---
+  duration_ms: 218.351189
+  type: 'test'
+  ...
+# Subtest: [C8,C10] join with a name; alone: waiting, no timer, may walk; /health counts
+ok 21 - [C8,C10] join with a name; alone: waiting, no timer, may walk; /health counts
+  ---
+  duration_ms: 5274.986967
+  type: 'test'
+  ...
+# Subtest: [C9] names: trim, 1-16 chars, empty/17 refused, duplicates get suffix
+ok 22 - [C9] names: trim, 1-16 chars, empty/17 refused, duplicates get suffix
+  ---
+  duration_ms: 120.056797
+  type: 'test'
+  ...
+# Subtest: [C11,C28] two players: 3 s countdown, then round at 3:00 (180 s default), different spawns
+ok 23 - [C11,C28] two players: 3 s countdown, then round at 3:00 (180 s default), different spawns
+  ---
+  duration_ms: 3444.132362
+  type: 'test'
+  ...
+# Subtest: [C11a] leaving during the countdown returns to waiting; rejoin restarts the countdown
+ok 24 - [C11a] leaving during the countdown returns to waiting; rejoin restarts the countdown
+  ---
+  duration_ms: 6685.999056
+  type: 'test'
+  ...
+# Subtest: [C19,C12,C7] 2-spawn map, 8 players: all join, distinct floor tiles near spawns, distinct colours, /health 8
+ok 25 - [C19,C12,C7] 2-spawn map, 8 players: all join, distinct floor tiles near spawns, distinct colours, /health 8
+  ---
+  duration_ms: 3131.007522
+  type: 'test'
+  ...
+# Subtest: [C13] 9th is refused with {"type":"error","code":"full"} and closed; nothing changes; works after a leaver is gone
+ok 26 - [C13] 9th is refused with {"type":"error","code":"full"} and closed; nothing changes; works after a leaver is gone
+  ---
+  duration_ms: 15691.158312
+  type: 'test'
+  ...
+# Subtest: [C14] joining while a round runs: free spot, score 0, visible within 1 s, counted
+ok 27 - [C14] joining while a round runs: free spot, score 0, visible within 1 s, counted
+  ---
+  duration_ms: 7163.465719
+  type: 'test'
+  ...
+# Subtest: [C15,C34] speed 200 px/s (±10%), diagonals normalised, stop fast, oversize/flooded vectors clamped
+ok 28 - [C15,C34] speed 200 px/s (±10%), diagonals normalised, stop fast, oversize/flooded vectors clamped
+  ---
+  duration_ms: 27502.005515
+  type: 'test'
+  ...
+# Subtest: [C34] input flood from a second client does not speed it up (and others unaffected)
+ok 29 - [C34] input flood from a second client does not speed it up (and others unaffected)
+  ---
+  duration_ms: 5140.08416
+  type: 'test'
+  ...
+# Subtest: [C16] walls block (flush, no overlap) and slide along the wall
+ok 30 - [C16] walls block (flush, no overlap) and slide along the wall
+  ---
+  duration_ms: 5414.396648
+  type: 'test'
+  ...
+# Subtest: [C16] a single wall tile blocks from all four sides
+ok 31 - [C16] a single wall tile blocks from all four sides
+  ---
+  duration_ms: 7852.357343
+  type: 'test'
+  ...
+# Subtest: [C17] map edges block even without border walls; no snapshot outside the map
+ok 32 - [C17] map edges block even without border walls; no snapshot outside the map
+  ---
+  duration_ms: 26525.199197
+  type: 'test'
+  ...
+# Subtest: [C18] players pass through each other
+ok 33 - [C18] players pass through each other
+  ---
+  duration_ms: 7408.024146
+  type: 'test'
+  ...
+# Subtest: [C36] ≥ 190 snapshot frames in 10 s; snapshot ticks advance at the documented tick rate
+ok 34 - [C36] ≥ 190 snapshot frames in 10 s; snapshot ticks advance at the documented tick rate
+  ---
+  duration_ms: 10226.339123
+  type: 'test'
+  ...
+# Subtest: [C20] a mover is seen by the other tab quickly and without jumps
+ok 35 - [C20] a mover is seen by the other tab quickly and without jumps
+  ---
+  duration_ms: 4789.523605
+  type: 'test'
+  ...
+# Subtest: [C33] forged state / score / tag / pickup messages are ignored
+ok 36 - [C33] forged state / score / tag / pickup messages are ignored
+  ---
+  duration_ms: 5263.093275
+  type: 'test'
+  ...
+# Subtest: [C35] malformed frames: server stays up, others keep playing
+ok 37 - [C35] malformed frames: server stays up, others keep playing
+  ---
+  duration_ms: 5546.248052
+  type: 'test'
+  ...
+# Subtest: [C32] server->client frames carry state; join/input/ping/pong shapes per INTERFACE.md
+ok 38 - [C32] server->client frames carry state; join/input/ping/pong shapes per INTERFACE.md
+  ---
+  duration_ms: 110.685796
+  type: 'test'
+  ...
+# Subtest: [C24,C25,C27] It tags by contact (≤32 px), +5 to tagger, no tag-back for 2 s then it works
+ok 39 - [C24,C25,C27] It tags by contact (≤32 px), +5 to tagger, no tag-back for 2 s then it works
+  ---
+  duration_ms: 10179.686076
+  type: 'test'
+  ...
+# Subtest: [C24] a player more than 1 tile away is never tagged; It outline = exactly one It in round
+ok 40 - [C24] a player more than 1 tile away is never tagged; It outline = exactly one It in round
+  ---
+  duration_ms: 9900.697503
+  type: 'test'
+  ...
+# Subtest: [C51] if It disconnects, It passes at once to a connected player; returning It is not It
+ok 41 - [C51] if It disconnects, It passes at once to a connected player; returning It is not It
+  ---
+  duration_ms: 3754.477385
+  type: 'test'
+  ...
+# Subtest: [C21] each item spot holds one item at round start; kinds from the set
+ok 42 - [C21] each item spot holds one item at round start; kinds from the set
+  ---
+  duration_ms: 3294.246502
+  type: 'test'
+  ...
+# Subtest: [C22,C23] pickup removes the item, applies its effect (speed 1.5x for 5 s / shield / +1), respawns after 15 s
+ok 43 - [C22,C23] pickup removes the item, applies its effect (speed 1.5x for 5 s / shield / +1), respawns after 15 s
+  ---
+  duration_ms: 19163.930017
+  type: 'test'
+  ...
+# Subtest: [C23,C26] shield: next tag does nothing and breaks the shield; 2 s later the tag works
+ok 44 - [C23,C26] shield: next tag does nothing and breaks the shield; 2 s later the tag works
+  ---
+  duration_ms: 8650.56504
+  type: 'test'
+  ...
+# Subtest: [C27,C28,C29,C30] full round (ROUND_SECONDS=30): timer, scoring, scoreboard, 10 s, next round resets
+ok 45 - [C27,C28,C29,C30] full round (ROUND_SECONDS=30): timer, scoring, scoreboard, 10 s, next round resets
+  ---
+  duration_ms: 46279.829321
+  type: 'test'
+  ...
+# Subtest: [C31,C29,C30] dropping below 2 present players: round ends only after the 15 s grace, with scoreboard `not enough players`, then waiting
+ok 46 - [C31,C29,C30] dropping below 2 present players: round ends only after the 15 s grace, with scoreboard `not enough players`, then waiting
+  ---
+  duration_ms: 29108.676045
+  type: 'test'
+  ...
+# Subtest: [C31] a returning player within the grace keeps the round going
+ok 47 - [C31] a returning player within the grace keeps the round going
+  ---
+  duration_ms: 21148.292098
+  type: 'test'
+  ...
+# Subtest: [C49] reconnect with the token within 15 s: same id/name/score, others see it frozen+disconnected; name alone is not enough
+ok 48 - [C49] reconnect with the token within 15 s: same id/name/score, others see it frozen+disconnected; name alone is not enough
+  ---
+  duration_ms: 12310.176315
+  type: 'test'
+  ...
+# Subtest: [C50] after the 15 s grace the player vanishes, slot freed; token is then useless (fresh player, score 0)
+ok 49 - [C50] after the 15 s grace the player vanishes, slot freed; token is then useless (fresh player, score 0)
+  ---
+  duration_ms: 18127.050529
+  type: 'test'
+  ...
+# Subtest: [C52] restart: clients see the socket close; new server gives a fresh game; old token is not honoured
+ok 50 - [C52] restart: clients see the socket close; new server gives a fresh game; old token is not honoured
+  ---
+  duration_ms: 222.007597
+  type: 'test'
+  ...
+# Subtest: [C45] a lag tool exists as `npm run lag-proxy`
+ok 51 - [C45] a lag tool exists as `npm run lag-proxy`
+  ---
+  duration_ms: 0.472171
+  type: 'test'
+  ...
+# Subtest: [C46] ping on localhost < 20 ms; through lag-proxy --rtt 100 --jitter 20 it measures 100 ±25
+ok 52 - [C46] ping on localhost < 20 ms; through lag-proxy --rtt 100 --jitter 20 it measures 100 ±25
+  ---
+  duration_ms: 4888.027832
+  type: 'test'
+  ...
+# Subtest: [C49] stopping the proxy cuts the connection (documented disconnect switch); client token reconnects after restart of the proxy
+ok 53 - [C49] stopping the proxy cuts the connection (documented disconnect switch); client token reconnects after restart of the proxy
+  ---
+  duration_ms: 265.521574
+  type: 'test'
+  ...
+# Subtest: [C48] at 250 ms added RTT a full round completes: no disconnect, same final scoreboard in both tabs
+ok 54 - [C48] at 250 ms added RTT a full round completes: no disconnect, same final scoreboard in both tabs
+  ---
+  duration_ms: 34288.030477
+  type: 'test'
+  ...
+# Subtest: [C53,C12] 8 moving bots for a full 30 s round: tick rate ±5%, ends on time, nobody disconnected, ≥20 snapshots/s each
+ok 55 - [C53,C12] 8 moving bots for a full 30 s round: tick rate ±5%, ends on time, nobody disconnected, ≥20 snapshots/s each
+  ---
+  duration_ms: 33283.957246
+  type: 'test'
+  ...
+# Subtest: client at 100 ms RTT: prediction, interpolation, wall, convergence; debug readout
+ok 56 - client at 100 ms RTT: prediction, interpolation, wall, convergence; debug readout
+  ---
+  duration_ms: 11488.353903
+  type: 'test'
+  ...
+# Subtest: client auto-reconnects through a cut proxy and after a server restart
+ok 57 - client auto-reconnects through a cut proxy and after a server restart
+  ---
+  duration_ms: 11447.737409
+  type: 'test'
+  ...
+# 47e attempts 10, hits 10, tags before a visible touch 0: hit(27) hit(24) hit(26) hit(26) hit(25) hit(24) hit(27) hit(23) hit(30) hit(24)
+# Subtest: 47e: visible touches on It's screen become tags (>= 9/10) at 100 ms RTT
+ok 58 - 47e: visible touches on It's screen become tags (>= 9/10) at 100 ms RTT
+  ---
+  duration_ms: 64765.763397
+  type: 'test'
+  ...
+# Subtest: clampDir: length <= 1, non-finite -> 0
+ok 59 - clampDir: length <= 1, non-finite -> 0
+  ---
+  duration_ms: 0.73384
+  type: 'test'
+  ...
+# Subtest: step: flush against walls, slides, edges
+ok 60 - step: flush against walls, slides, edges
+  ---
+  duration_ms: 0.974884
+  type: 'test'
+  ...
+# Subtest: validateMap reasons
+ok 61 - validateMap reasons
+  ---
+  duration_ms: 0.677131
+  type: 'test'
+  ...
+# Subtest: game: countdown, round, tag, cooldown, scoring, scoreboard ranks
+ok 62 - game: countdown, round, tag, cooldown, scoring, scoreboard ranks
+  ---
+  duration_ms: 3.235279
+  type: 'test'
+  ...
+# Subtest: game: shield blocks a tag, then 2 s protection; disconnected players are untaggable
+ok 63 - game: shield blocks a tag, then 2 s protection; disconnected players are untaggable
+  ---
+  duration_ms: 0.899633
+  type: 'test'
+  ...
+# Subtest: game: lag compensation compares both players at the same tick; lag capped by server-measured RTT
+ok 64 - game: lag compensation compares both players at the same tick; lag capped by server-measured RTT
+  ---
+  duration_ms: 0.671048
+  type: 'test'
+  ...
+# Subtest: game: a valid token takes over a player whose old socket still looks open
+ok 65 - game: a valid token takes over a player whose old socket still looks open
+  ---
+  duration_ms: 0.108835
+  type: 'test'
+  ...
+# Subtest: game: grace, removal, departed on scoreboard, 9th refused, spawn sharing
+ok 66 - game: grace, removal, departed on scoreboard, 9th refused, spawn sharing
+  ---
+  duration_ms: 12.162568

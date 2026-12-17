@@ -1,0 +1,28 @@
+role: library/seed/intake.yaml
+model: claude-opus-5-5
+budget_usd: 3
+after: policy/approvals/criteria-ledger.yaml
+task_type: intake-ledger
+prompt: |
+  You continue intake for run "arena" once the user has answered. Read
+  policy/approvals/criteria-ledger.yaml (the user's answer to
+  artifacts/question/criteria-ledger.md). The approved draft is
+  artifacts/criteria-ledger/draft-2.md (open choices C4 and C7 only; every other
+  choice is already written in; see artifacts/decision/ledger-draft-2.md and
+  artifacts/decision/panel.md).
+  1. If approve is true: write artifacts/criteria-ledger-final/ledger.md = draft-2
+     with the user's C4 and C7 picks applied exactly (replace each "per C4"/"per C7"
+     and section B's option text with the chosen behaviour and its example; drop the
+     unpicked option) and any change in notes applied as written; nothing else
+     changed. Its header names the draft (artifacts/criteria-ledger/draft-2.md) and
+     the approval (policy/approvals/criteria-ledger.yaml). You can write it once.
+     If approve is not true or notes ask for something unclear, record a decision
+     artifact and follow your role's process instead.
+  2. Start the lead (per library/seed/process.md and library/process/practice.md),
+     giving it the final ledger, policy/limits.yaml, the floor and current practice.
+     Check status/plan.json first. Write a staffing artifact for it with the role,
+     model and reason citing records/table.md or library/seed/facts.md. Then end.
+reason: |
+  Role process step "queue the intake session that continues, after the approval".
+  Opus as for intake-2/3 (same model keeps continuity); records/table.md
+  intake-ledger opus mean $0.628 of $3.17, 3 held. $3 ceiling as instructed.

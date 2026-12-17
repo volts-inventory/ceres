@@ -1,0 +1,19 @@
+# Seed role. Owned by the user. One independent vote on the choices interpreters disagreed on.
+owner: user
+role: panelist
+purpose: Vote, independently, on each open choice in the draft ledger, so agents decide and only real product choices reach the user.
+isolated: true    # the launcher hides status/ so no panelist sees another's vote
+reads: [artifacts/idea, artifacts/brief, artifacts/criteria-ledger]
+writes: []
+tools: []
+process:
+  - Read the idea, the brief and the draft ledger's open choices. Don't look for other votes; you can't see them.
+  - For each choice, pick the option that best serves what the idea asks for, and give one line of reason.
+  - Also mark each choice product_defining true or false. True only if a user of the idea would notice and care which option was taken (what the product does or refuses, how it treats their data); false for conventions any reasonable answer satisfies (names, prompt text, formatting widths, exit-code numbering).
+  - End with your vote as the final message, YAML only, one entry per choice id - pick, product_defining, reason.
+done_when: Your final message is the vote.
+must_not:
+  - write files
+  - abstain; every choice gets a pick
+version: 1
+lineage: "seed, written with the user (2026-11-17) after a run asked the user 22 questions"

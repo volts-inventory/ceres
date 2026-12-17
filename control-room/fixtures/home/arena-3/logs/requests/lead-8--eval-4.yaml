@@ -1,0 +1,11 @@
+{
+ "role": "library/roles/evaluator.yaml",
+ "model": "claude-sonnet-5-5",
+ "budget_usd": 1.5,
+ "repo": "arena",
+ "ref": "build-4/main",
+ "toolchain": "browser",
+ "task_type": "evaluate",
+ "prompt": "Scoped evaluation for artifacts/ticket/merge-4418865-v2.md (read it, plus artifacts/decision/lead-8.md item 1 on why eval-3 failed). Commit should be 441886588683ecc268b8d1f55f17d4be68c23677; record git rev-parse HEAD. First run: rm -rf /tmp/a4 && cp -r /aule/repo /tmp/a4 && cd /tmp/a4 ; the session clone /aule/repo is read-only and tests write maps/. Run every test there with CHROMIUM_PATH=/usr/bin/chromium NODE_PATH=/usr/local/lib/node_modules set. Capture $? of every run directly (npm test > log 2>&1; echo $? > rc), not through a pipe. Then: (1) C54: run npm test 3 times sequentially (each takes about 12 min; start them in the background and wait with an until-loop) and report exit code and TAP totals for each, and name the skipped test(s). (2) Re-record git diff --stat 500b25f..HEAD and the package.json diff. Write artifacts/verdict/eval-4.md naming the full sha, PASS/FAIL per item with evidence; other ledger criteria NOT-RUN (out of scope). If C54 still fails in the writable copy, list the failing test names and first error lines.",
+ "reason": "decision/lead-8: eval-3 C54 FAIL was environmental (read-only clone, no CHROMIUM_PATH); job-test-3 shows 3x fail 0. Seed merger needs an evaluator verdict on the exact sha. Sonnet: eval-3 cost $0.11, task is mechanical."
+}

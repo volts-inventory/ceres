@@ -1,0 +1,17 @@
+{
+  "started_at": 1795138421.298471,
+  "spent_usd": 26.73,
+  "builds_finished": 2,
+  "spent_since_main_moved_usd": 1.45,
+  "builds_since_main_moved": 0,
+  "elapsed_minutes": 162.9,
+  "minutes_since_main_moved": 27.2,
+  "steward_last": {
+    "at": 1795145214.025238,
+    "builds": 1,
+    "spent": 18.97
+  },
+  "main_moved_at": 1795146561.837872,
+  "main_moved_repo": "arena",
+  "main_commit": "cdbcaccd243df2d2f84012e135131d8fbeb69171"
+}

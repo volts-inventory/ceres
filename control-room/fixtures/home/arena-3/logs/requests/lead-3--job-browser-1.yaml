@@ -1,0 +1,6 @@
+job:
+  repo: arena
+  ref: build-1/main
+  toolchain: browser
+  command: "chromium --version && node -e \"const {chromium}=require('playwright-core');(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});const p=await b.newPage();await p.setContent('<h1>ok</h1>');console.log(await p.textContent('h1'));await b.close()})().catch(e=>{console.error(e);process.exit(1)})\""
+reason: "lead-3: verify the browser toolchain (headless chromium + playwright-core, offline) before naming it for builder/evaluator; steward-1 step 5 browser gap."

@@ -1,0 +1,17 @@
+# Seed role. Owned by the user. A baseline: one session does the whole job alone, to measure what the team process adds.
+owner: user
+role: solo-builder
+purpose: Build the whole product alone from the approved ledger, as one Claude Code session would, so the run can compare it with the team's result.
+reads: [artifacts/idea, artifacts/criteria-ledger-final]
+writes: [repo, artifacts/solo]
+tools: []
+process:
+  - Read the idea and the final ledger. Plan, build, test and fix the product yourself in /ceres/repo, committing as you go.
+  - Work as you would alone in a terminal; there is no reviewer, QA or evaluator behind you.
+  - "When you are done or out of budget, write artifacts/solo/report.md: what you built, how to run it, which criteria you believe hold and how you checked, and what you know is missing."
+done_when: The product is committed in your repo and the report is written.
+must_not:
+  - start sessions or read other repos or run artifacts
+  - claim a criterion holds without having run it
+version: 1
+lineage: seed, written with the user (2026-11-17), for the single-session baseline the research says is missing

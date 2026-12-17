@@ -1,0 +1,33 @@
+role: library/seed/main-builder.yaml
+model: claude-opus-5-5
+budget_usd: 15
+task_type: build-product
+repo: arena
+ref: main
+toolchain: arena-node
+reason: "Whole product by one main builder (practice 'The shape'; org-1). Opus: build-product opus mean $4.26 at 35% budget used, sonnet 7 rework of 22 (records/table.md); arena-9 build-1 opus $6.04 held after one continued round. $15 = session max so it is not killed short."
+prompt: |
+  You are the main builder of a browser arena game for 2-8 players on a LAN, with a level editor.
+  Repo `arena` is new and empty: work in /aule/repo on branch main (`git checkout -B main`), commit often.
+
+  Read, in this order:
+  1. artifacts/criteria-ledger-final/ledger.md - the frozen, approved criteria (rows A1-I14). Build every row exactly.
+  2. artifacts/contract/contract-1.md - the lead's contract: layout, flags, HTTP API, WebSocket protocol, TIME_SCALE,
+     placement entry points, lag/response-time sums, DOM ids and the window.__arena debug hook. QA is writing
+     black-box tests from the ledger and this contract in parallel, so follow names, ids, texts and status codes exactly.
+
+  Requirements beyond the rows:
+  - Node 22, `npm start`. Runtime dependency `ws` at its current release (npm registry is reachable now), committed
+    with node_modules/ws so a fresh clone runs offline. Prefer `ws` and Node's http module limits (headersTimeout,
+    requestTimeout, keepAliveTimeout, maxHeaderSize, maxPayload) over hand-written protocol code; if you hand-write any
+    framing or parsing layer, name it and its limits in your notes (practice v8).
+  - Abuse rows I1-I14 are as binding as gameplay rows. Each needs a numeric limit in code, matching the ledger.
+  - Write your own tests (`npm test`, offline, in the toolchain image: CHROMIUM_PATH=/usr/bin/chromium, global
+    playwright-core and ws via NODE_PATH) covering the main path and the abuse limits. Do NOT run QA's suite
+    (artifacts/tests); the lead runs it as a free job on your commit.
+  - README: start command, every flag, LAN use, map format, test-only hooks.
+  - Before ending, write artifacts/build-notes/build-1.md (kind build-notes, id, role, session, commit sha): what is
+    built per ledger section, any row you could not meet or read differently and why, the layers and limits list,
+    and your own test results. Your final message names the commit sha.
+
+  Limits: 90 minutes wall. Do not write tests in artifacts/tests, criteria, verdicts or reviews.

@@ -1,0 +1,14 @@
+role: library/seed/panelist.yaml
+model: claude-opus-5-5
+budget_usd: 0.6
+task_type: panel-vote
+prompt: |
+  Vote on the open choices (section B, C1 to C11) in the draft criteria ledger
+  artifacts/criteria-ledger/draft-1.md, following your role. You may read
+  artifacts/idea/idea.md and artifacts/brief/brief.md for what the user asked.
+  Your final message is your vote, YAML only, one entry per choice id
+  (C1 ... C11), each with pick, product_defining and reason.
+reason: |
+  Practice v3 step 1: three panelists on three different models, told only the
+  draft's path. records/table.md panel-vote opus: mean cost in the table well under
+  this $0.6 ceiling, 3 sessions, 1 held, none rework.

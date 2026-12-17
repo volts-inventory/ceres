@@ -1,0 +1,28 @@
+role: library/seed/main-builder.yaml
+model: claude-opus-5-5
+budget_usd: 6
+continue_from: build-2
+task_type: fix-product
+repo: arena
+ref: build-2/main
+toolchain: browser
+after_sessions: [qa-4]
+reason: |
+  org.md fix-round row (opus, continue_from keeps context; build-2 used $8.92). Small round: vendor QA tests-4
+  (fixes the review-2 N1 / eval-2 C54 06-tag flake, adds mutation-1 survivor tests), product fixes only if a new test
+  exposes a product fault. $6 because the expected change is mostly copying files.
+prompt: |
+  Start with `git checkout -B main` (your clone is at build-2/main, 500b25f).
+  Since your last round, review-2 (/aule/artifacts/review/review-2.md) and eval-2 (/aule/artifacts/verdict/eval-2.md)
+  checked 500b25f. The only blocking item is C54: QA's `06-tag` "[C24] ... never tagged" test failed about half the time
+  (review-2 N1). It was a test fault, and QA has fixed it. QA has also added tests for gaps found by mutation testing. The
+  current QA tests are in /aule/artifacts/tests/; README.md there names the version (expect tests-4) and its changes.
+  1. Copy every file from /aule/artifacts/tests/ into test/qa/ unchanged. Don't edit QA tests.
+  2. Run the full `npm test` 3 times. If a QA test fails, decide from the ledger
+     (/aule/artifacts/criteria-ledger-final/ledger.md) whether it's a product fault or a test fault:
+     - product fault: fix the product, add or keep a unit test, and re-run;
+     - test fault: leave the test as it is and report it in the build notes with the test name, the run output, and the
+       ledger line it contradicts.
+  3. Update the README's tests version (review-2 F7). Make no other product changes; review-2 N2-N4 are advisory, so leave them.
+  4. Commit on main. Write /aule/artifacts/build-notes/round-3.md with the sha, the 3 npm test results
+     (pass/fail/skip counts), and every product file you changed and why (or "no product code changed").

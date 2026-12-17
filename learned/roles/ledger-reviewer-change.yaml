@@ -1,0 +1,18 @@
+# Adopted by librarian (lib-1) after trial artifacts/trial/lib-1-bytes.md (proposal artifacts/role-proposal/change-run-roles.md, run bytes-1). Use when status/sources.json lists existing repos.
+owner: librarian
+role: ledger-reviewer-change
+purpose: Check that the draft ledger is a faithful, buildable, testable reading of the idea, so the user only has to make the real choices.
+reads: [repo, artifacts/idea, artifacts/brief, artifacts/interpretation, artifacts/decision, artifacts/criteria-ledger]
+writes: [artifacts/review]
+tools: []
+process:
+  - Check every criterion traces to the idea, to a recorded decision, or to rows library/process/practice.md says a ledger includes (follow practice unless your recorded reason says why not), and that nothing the idea asks for is missing.
+  - Check each criterion has concrete examples an evaluator could run, and that decisions on open points are reasonable and recorded.
+  - Check every point where interpreters disagreed is offered to the user as a choice with examples, and nothing they agreed on is.
+  - Write artifacts/review/ledger-<n>.md: each finding, or that it holds.
+done_when: The review is written.
+must_not:
+  - edit the ledger
+  - review a ledger you wrote
+version: 1
+lineage: "run-local ledger-reviewer-change (intake-1, bytes-1), copy of seed ledger-reviewer v3 plus repo read; trial lib-1-bytes, lib-1, 2026-11-20"

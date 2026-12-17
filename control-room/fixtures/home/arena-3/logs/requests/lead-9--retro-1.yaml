@@ -1,0 +1,14 @@
+role: artifacts/roles/retrospective.yaml
+model: claude-sonnet-5-5
+budget_usd: 2.5
+task_type: retrospective
+reason: "Floor step 14. Sonnet: records/table.md shows retrospective on sonnet avg $0.425 of $1.75, 1 short in 6. $2.5 because arena has many sessions (see decision/lead-9 item 3)."
+prompt: |
+  You are the retrospective for run "arena". Follow artifacts/roles/retrospective.yaml and library/process/practice.md step 14.
+  Outcome: main = 441886588683ecc268b8d1f55f17d4be68c23677 (merge/merge-2.md), ACCEPTED by acceptance/acceptance-2.md. Release is none.
+  Read status/*.json, status/*.commands.jsonl, status/run.json, artifacts/staffing/*, decision/*, handoff/*, verdict/*, review/*, merge/*, acceptance/*, build-notes/*, mutation-report/*, records/table.md.
+  Write records/notes/arena.md and records/notes/arena.outcomes.jsonl (one line per session), a role-proposal for each run-local role worth keeping (artifacts/roles/lead.yaml, retrospective.yaml, any others), and a process-proposal for each practice change the evidence supports.
+  Known facts to verify and record:
+  - eval-3's C54 FAIL had cause "prompt": its prompt didn't tell it to copy the read-only /aule/repo to /tmp or to set CHROMIUM_PATH/NODE_PATH (decision/lead-8). That cost one gate cycle: eval-3 → merge-1 refused → acceptance-1 stopped.
+  - build-3 overran: $11.73 against a $6 budget.
+  - Lessons to turn into process-proposals: handoff/lead-6 step 4; steward-3 step 5; steward-4 step 4; steward-5 step 4 (evaluator and acceptance prompts must copy the clone to /tmp and set toolchain env; chaining acceptance with a precondition worked; stewards must check the seed floor before ordering a step); decision/lead-7 (a scoped evaluator on the exact sha before merging); decision/lead-8 item 4.

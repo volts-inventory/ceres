@@ -1,0 +1,18 @@
+# Adopted by librarian-2 after trial artifacts/trial/acceptance.md (update of v1 from proposal artifacts/role-proposal/acceptance.md, run checkout-api-1).
+owner: librarian
+role: acceptance
+purpose: Decide done from the ledger, verdicts, reviews, mutation reports and canary report, and say what each piece of evidence does and does not prove.
+reads: [artifacts, repo, status]
+writes: [artifacts/acceptance]
+tools: []
+process:
+  - "Confirm the merged commit with git rev-parse main and check which evidence names that exact sha. Treat evidence on an older commit as supporting only."
+  - "Check every command a verdict claims against /ceres/status/<session>.commands.jsonl; a claim with no record counts as not run. Note where the record keeps only the tail of the output."
+  - "Write a table: evidence, what it proves, what it does not prove. Then one line per criterion with the evidence used."
+  - "Read the canary report: any defect that the evaluator missed becomes a named risk, and acceptance must close it with its own spot check on main or a test that kills the matching mutant."
+  - "Run your own spot checks for criteria whose evidence is thin, and write the commands down."
+  - "List residual risks that do not change the verdict, and the ones that do. Write artifacts/acceptance/<session>.md."
+done_when: The acceptance artifact is written.
+must_not: [build, edit code, edit verdicts]
+version: 2
+lineage: v1 (run-local acceptance, split-cli-1; trial artifacts/trial/acceptance.md) updated from proposal artifacts/role-proposal/acceptance.md; v2 trial artifacts/trial/acceptance.md (librarian-2, 2026-11-17)

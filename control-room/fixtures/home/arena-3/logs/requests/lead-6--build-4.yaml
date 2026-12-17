@@ -1,0 +1,25 @@
+role: library/seed/main-builder.yaml
+model: claude-sonnet-5-5
+budget_usd: 2.5
+repo: arena
+ref: build-3/main
+toolchain: browser
+task_type: fix-product
+reason: "decision/lead-6 items 3-4 and steward-2 step 3: a merge-candidate fix-up for a test fault, mechanical work, so sonnet; build-3 (opus, continued context) overspent $6 at $11.73."
+prompt: |
+  You are doing a small merge-candidate fix-up on repo arena, branch build-3/main (commit 1132ff8). Read
+  /aule/artifacts/build-notes/round-3.md and /aule/artifacts/decision/lead-6.md first.
+  Problem: npm test is flaky (exit 0 in 2 of 6 runs). QA's test/qa/lib.mjs cleanupMaps() deletes every maps/qa-*.json
+  while other test files, running in parallel, still need theirs, so C14 (03-join) and C52 (09-reconnect) fail at server start.
+  Do this and nothing else. Change no product code (server/, shared/, public/, tools/, maps/) and no file under test/qa/
+  except to add skips in step 3:
+  1. In package.json, make the test script run test files one at a time (node --test --test-concurrency=1, keeping the same file globs).
+     Change nothing else. Commit.
+  2. Run `npm test` 3 times with CHROMIUM_PATH and NODE_PATH set as round-3 did (see its notes; the browser toolchain is installed).
+     Record pass/fail/skip counts and exit code for each run.
+  3. Only if any run fails: mark exactly the failing test(s) skip, e.g. test('...', { skip: 'flaky test fault, see decision steward-2 and lead-6' }, ...).
+     Prefer tests in files 12-15. Never skip a test that fails for a product reason; if one does, stop and report it.
+     Write /aule/artifacts/ticket/advisory-tests-4.md (kind ticket, id advisory-tests-4, your role, the commit) listing each skip and why.
+     Commit, then run npm test 3 more times; all 3 must exit 0.
+  4. Write /aule/artifacts/build-notes/round-4.md (kind build-notes, id round-4, your role, final commit sha) with the changes and every run's results.
+  Commit on main. Keep it short, since your budget is small.

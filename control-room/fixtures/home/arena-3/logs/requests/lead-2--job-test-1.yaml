@@ -1,0 +1,8 @@
+job:
+  repo: arena
+  ref: build-1/main
+  command: |
+    node --version; ls; (npm test 2>&1 | tail -80); echo "EXIT ${PIPESTATUS[0]}"
+reason: |
+  Practice step 5 / "run new tests before they are vendored": confirm offline (no network, no install) that
+  build-1/main runs npm test, and see which QA tests fail independently of the builder's own report.

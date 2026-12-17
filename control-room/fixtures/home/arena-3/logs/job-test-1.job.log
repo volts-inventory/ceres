@@ -1,0 +1,90 @@
+v22.23.5
+README.md
+maps
+package.json
+public
+server
+shared
+test
+tools
+  ---
+  duration_ms: 11545.192987
+  type: 'test'
+  ...
+# 47e attempts 10, hits 10: hit(min screen d 35) hit(min screen d 42) hit(min screen d 28) hit(min screen d 40) hit(min screen d 33) hit(min screen d 44) hit(min screen d 32) hit(min screen d 43) hit(min screen d 33) hit(min screen d 43)
+# Subtest: 47e: visible touches on It's screen become tags (>= 9/10) at 100 ms RTT
+ok 57 - 47e: visible touches on It's screen become tags (>= 9/10) at 100 ms RTT
+  ---
+  duration_ms: 93802.451707
+  type: 'test'
+  ...
+# Subtest: clampDir: length <= 1, non-finite -> 0
+ok 58 - clampDir: length <= 1, non-finite -> 0
+  ---
+  duration_ms: 0.746456
+  type: 'test'
+  ...
+# Subtest: step: flush against walls, slides, edges
+ok 59 - step: flush against walls, slides, edges
+  ---
+  duration_ms: 0.840165
+  type: 'test'
+  ...
+# Subtest: validateMap reasons
+ok 60 - validateMap reasons
+  ---
+  duration_ms: 0.707832
+  type: 'test'
+  ...
+# Subtest: game: countdown, round, tag, cooldown, scoring, scoreboard ranks
+ok 61 - game: countdown, round, tag, cooldown, scoring, scoreboard ranks
+  ---
+  duration_ms: 3.268325
+  type: 'test'
+  ...
+# Subtest: game: shield blocks a tag, then 2 s protection; disconnected players are untaggable
+ok 62 - game: shield blocks a tag, then 2 s protection; disconnected players are untaggable
+  ---
+  duration_ms: 0.866248
+  type: 'test'
+  ...
+# Subtest: game: lag-compensated tag uses the view tick only within 300 ms
+ok 63 - game: lag-compensated tag uses the view tick only within 300 ms
+  ---
+  duration_ms: 1.02083
+  type: 'test'
+  ...
+# Subtest: game: grace, removal, departed on scoreboard, 9th refused, spawn sharing
+ok 64 - game: grace, removal, departed on scoreboard, 9th refused, spawn sharing
+  ---
+  duration_ms: 14.063129
+  type: 'test'
+  ...
+# Subtest: server: 1 MB frame closes only that socket; non-JSON ignored; /health stays up
+ok 65 - server: 1 MB frame closes only that socket; non-JSON ignored; /health stays up
+  ---
+  duration_ms: 137.890925
+  type: 'test'
+  ...
+# Subtest: static files: no traversal, no package.json
+ok 66 - static files: no traversal, no package.json
+  ---
+  duration_ms: 118.161602
+  type: 'test'
+  ...
+# Subtest: editor: drag paints a stroke, undo/redo, save/overwrite/refuse, list and reopen
+ok 67 - editor: drag paints a stroke, undo/redo, save/overwrite/refuse, list and reopen
+  ---
+  duration_ms: 782.113207
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 63
+# fail 3
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 111776.294032
+sh: 1: Bad substitution

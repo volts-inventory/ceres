@@ -1,0 +1,13 @@
+role: library/roles/evaluator.yaml
+model: claude-sonnet-5-5
+budget_usd: 1.5
+continue_from: eval-1
+repo: arena
+ref: build-2/main
+toolchain: arena-node
+task_type: evaluate
+reason: "merge-1 refused solely because eval-1 ruled F6 NOT-RUN overall; the merger named a re-ruling against the ledger's stated check as sufficient. continue_from keeps eval-1's context (it used $0.32 of $5). See artifacts/decision/merge-gate-2.md, artifacts/staffing/eval-2.md."
+prompt: |
+  You are eval-2, continuing your eval-1 evaluation of arena commit cdbcaccd243df2d2f84012e135131d8fbeb69171 (ref build-2/main; copy /aule/repo to /tmp before running anything). The merger (artifacts/merge/merge-1.md) refused to merge only because your overall line was NOT PASS on F6 NOT-RUN. Read artifacts/merge/merge-1.md and artifacts/decision/merge-gate-2.md.
+  Task: re-rule F6 only, on this exact commit. The ledger row F6 (artifacts/criteria-ledger-final/ledger.md) gives its check in the "how checked" column: "8 players, Chrome -> devtools fps meter >=30". Rule F6 on that stated check (you may cite job suite-fast-2 on cdbcacc, status /aule/status/suite-fast-2.json, or re-measure in Chromium yourself). Record the row text's Firefox clause as unmeasured in this environment (no Firefox) and list it as a user hand-check for acceptance; decision merge-gate-1/2 accepts that gap. The ruling is yours: if you judge the stated check does not pass, say so.
+  Write artifacts/verdict/eval-2.md (kind verdict, id eval-2, role evaluator, commit cdbcacc...): the F6 ruling with evidence, the other 78 rows carried from eval-1 unchanged by reference, and a new overall line (PASS or NOT PASS) with counts.

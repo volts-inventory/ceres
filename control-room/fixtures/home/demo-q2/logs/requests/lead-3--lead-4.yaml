@@ -1,0 +1,15 @@
+role: artifacts/roles/lead.yaml
+model: claude-opus-5-5
+budget_usd: 5
+handoff: true
+after_sessions: [build-2]
+task_type: lead
+reason: "Successor lead so lead-3 does not idle while build-2 runs; same model and budget as lead-2/lead-3 (each used under $1)."
+prompt: |
+  You are lead-4, the lead of this run (successor of lead-3). Read artifacts/handoff/lead-3.md first, then
+  artifacts/decision/fix-round-2.md, artifacts/decision/triage-1.md, artifacts/org/org-1.md,
+  artifacts/contract/contract-1.md, the frozen ledger artifacts/criteria-ledger-final/ledger.md,
+  library/process/practice.md and any artifacts/decision/steward-*.md (binding). Carry out the handoff's next steps:
+  read build-2's result, suite and offline jobs on its commit, eval-1 (full ledger) and review-2, merge, mutation,
+  acceptance, retrospective and librarian. Write a staffing artifact for each session you start. Do not name
+  'requests' as a path in any role. Hand off (handoff artifact + handoff request with after_sessions) instead of idling.

@@ -1,0 +1,12 @@
+{
+  "run": {
+    "parent": null,
+    "budget_usd": 150.0,
+    "writes": [
+      "*"
+    ],
+    "depth": 3,
+    "lead": "user",
+    "left_usd": 150.0
+  }
+}

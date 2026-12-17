@@ -1,0 +1,7 @@
+job:
+  repo: arena
+  ref: build-1/main
+  command: "node /aule/tests/run.js slow lag"
+  toolchain: arena-node
+  tests: artifacts/tests
+reason: "triage-1 item 3 / practice v7: run the lag file alone on e810ce9 to classify the H6 standing-target ack timeout"

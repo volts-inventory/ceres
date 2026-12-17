@@ -1,0 +1,23 @@
+role: library/roles/evaluator.yaml
+model: claude-sonnet-5-5
+budget_usd: 7
+repo: arena
+ref: build-1/main
+task_type: evaluate-full
+reason: |
+  Floor step (evaluate). org.md: sonnet $7; arena-1 eval-2 sonnet $2.24 in 34 min; evaluate-full sonnet 25% of
+  budget used (records/table.md). Large ledger (57 criteria) with multi-client timing checks.
+prompt: |
+  Evaluate the arena product at commit 53ee4b7 (branch build-1/main, cloned at /aule/repo) against every
+  criterion in artifacts/criteria-ledger-final/ledger.md, black-box: start it as the README says and drive it
+  as a user/client would (HTTP, WebSocket clients, the lag tool, bots). Write artifacts/verdict/eval-1.md with
+  a PASS/FAIL/UNTESTED line per criterion, the evidence (commands and output) and the sha.
+  Probe these failure windows explicitly, each a separate check:
+  - start with PORT already in use; start with an invalid map (> 64x64, junk JSON) and a missing map;
+  - a player drops and reconnects at 14 s (must resume) vs 16 s (must be gone), with the 15 s grace;
+  - a player leaves during the 3-2-1 countdown, and the It player leaves mid-round;
+  - a 9th join while 8 are in, then a slot freed and a new join;
+  - a 1 MB WebSocket frame, binary frames, malformed JSON, forged message types/fields, input flooding;
+  - map save named ../evil (and other path tricks), overwrite without and with confirmation;
+  - a full round through the lag proxy at 250 ms; 8 bots for a full round.
+  Rest each criterion on what you ran on this sha. Browser-only items you cannot run: mark UNTESTED with why.

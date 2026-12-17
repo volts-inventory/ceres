@@ -1,0 +1,16 @@
+role: library/roles/evaluator-brief-only.yaml
+model: claude-opus-5-5
+budget_usd: 3
+repo: arena
+ref: build-1/main
+toolchain: arena-node
+task_type: evaluate-brief
+reason: "org-1 optional check: players and owner see the game and editor; records/table.md brief-only opus 11 held of 13 vs sonnet 1 of 7."
+prompt: |
+  You judge the arena game as its owner would, from the idea alone: artifacts/idea/idea.md. The product is repo
+  arena, branch build-1/main, commit e810ce9e6470a9fd5868d7a2fb471631911998f4. Copy /aule/repo to /tmp/arena and
+  work there. Start it with `npm start` (no install needed; Node 22; chromium at $CHROMIUM_PATH, playwright-core on
+  NODE_PATH for driving real browser tabs). Play it with several browser tabs, use the map editor, save and play a map.
+  Write artifacts/verdict/eval-brief-1.md (kind verdict, id eval-brief-1, your role, the commit sha): does it do what
+  the idea asks, as a person would experience it? List each problem with steps to reproduce and how serious it is
+  for a player or the owner. Do not change the product. Keep to about 40 minutes.

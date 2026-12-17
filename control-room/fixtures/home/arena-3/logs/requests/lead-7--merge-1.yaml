@@ -1,0 +1,14 @@
+role: library/seed/merger.yaml
+model: claude-sonnet-5-5
+budget_usd: 1
+repo: arena
+ref: build-4/main
+after_sessions: [eval-3, job-test-3]
+task_type: merge
+reason: "process step 6, steward-3 step 3: a fast-forward is mechanical, so sonnet at $1."
+prompt: |
+  You are merge-1 for run "arena". Merge branch build-4/main (expected 4418865) into main in /aule/repo.
+  The merge ticket is artifacts/ticket/merge-4418865.md and the verdict is artifacts/verdict/eval-3.md, which must name 4418865 and PASS C54 and the product-unchanged item.
+  Supporting evidence for unchanged product code: artifacts/verdict/eval-2.md and artifacts/review/review-2.md on 500b25f. Advisory only: artifacts/ticket/advisory-500b25f.md.
+  If eval-3 passes both items on that sha, fast-forward main to 4418865. Otherwise don't merge, and say why.
+  Write artifacts/merge/merge-1.md.

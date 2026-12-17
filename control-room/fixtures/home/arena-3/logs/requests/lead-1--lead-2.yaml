@@ -1,0 +1,17 @@
+role: artifacts/roles/lead.yaml
+model: claude-opus-5-5
+budget_usd: 5
+task_type: lead-orchestrate
+handoff: true
+after_sessions: [qa-1, build-1]
+reason: |
+  Lead continuation (practice "Waiting and handing off"): don't wait in session for qa-1/build-1.
+  lead-orchestrate opus mean $1.33 of $5 (records/table.md).
+prompt: |
+  You are the lead for run "arena", continuing from lead-1. Read artifacts/handoff/lead-1.md and
+  artifacts/org/org.md first, then any artifacts/decision/steward-*.md, then do the "Next" steps there.
+  Follow artifacts/roles/lead.yaml, library/seed/process.md and library/process/practice.md. Write a staffing
+  artifact per session you start, check every status file after writing a request, and hand off (handoff: true,
+  after_sessions on the work you wait for, with a handoff artifact) rather than waiting in your session.
+  Guard: if status/build-1.json is missing or not ended when you start, queue your own continuation
+  (handoff: true, after_sessions: [build-1], same prompt) and end without starting anything else.

@@ -1,0 +1,24 @@
+role: library/roles/qa.yaml
+model: claude-sonnet-5-5
+budget_usd: 3
+continue_from: qa-1
+toolchain: arena-node
+task_type: fix-tests
+reason: "handoff lead-1 step 4 (test faults to qa-2 continue_from qa-1); qa-1 cost $2.88; fix-tests sonnet ~15% of budget used per records/table.md."
+prompt: |
+  The lead ran your suite on the product (commit e810ce9) as free jobs. Fast: 47 PASS, 0 FAIL. Slow: 24 PASS, 5 FAIL.
+  Read artifacts/decision/triage-1.md (the lead's classification). Fix the two test faults, nothing else:
+  1. slow/movement.js C2 "wall stops at centre <= wall edge - 0.4; sliding along wall": the server refused your test map
+     open.json with "Spawn at (21,13) is not reachable" (ledger G3: every spawn reachable from every other), so it had
+     no valid map and exited before READY. Make that test map valid under G3 without changing what C2 checks.
+     Check every other map the suite writes for the same G3 rules (spawns >= 2, 1-16 item spawns, on floor, all
+     spawns mutually reachable) and fix any that break them.
+  2. slow/items.js E1 and both E2 Shield tests: the product's state reports items as tile coordinates, e.g.
+     {"x":10,"y":6,"type":"freeze"} for item tile (10,6); your tests expect centres (10.5). The contract does not fix
+     the unit, so per triage-1 the tests must accept an item whose floor(x),floor(y) equals the item tile (integer
+     or centre form) and must walk to the tile centre floor(x)+0.5, floor(y)+0.5 (e.g. in acquire()). Check the rest
+     of the suite for the same assumption about item coordinates.
+  Do not touch the H6 test (classified product fault). Re-run the changed files against your stand-in (adjust the
+  stand-in to report integer item coordinates too, so both forms are exercised) and update artifacts/tests/README.md
+  (tests_version 2, what changed and why, citing triage-1). You cannot run jobs or the product; the lead runs the
+  suite job on the product afterwards. Keep to about 30 minutes.

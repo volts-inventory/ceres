@@ -1,0 +1,10 @@
+role: library/seed/librarian.yaml
+model: claude-sonnet-5-5
+budget_usd: 3
+task_type: librarian
+after_sessions: [retro-1]
+reason: "Floor step 15. Sonnet: records/table.md shows librarian on sonnet avg $0.402 of $2.50, 0 short in 5. Waits for retro-1's proposals."
+prompt: |
+  You are the librarian for run "arena". Follow library/seed/librarian.yaml.
+  Read the proposals retro-1 wrote (artifacts/role-proposal/*, artifacts/process-proposal/*) and records/notes/arena.md, and trial or adopt them per the seed process.
+  Lessons from the run to weigh: evaluator and acceptance prompts and roles must copy the read-only /aule/repo to a writable /tmp dir and set the toolchain env before running tests (decision/lead-8 item 4, steward-5 step 4). A scoped evaluator on the exact sha must run before the merger (decision/lead-7). Stewards must check the seed floor before ordering a step (steward-5). Chaining acceptance after the merger with a precondition worked. Also handoff/lead-6 step 4, steward-3 step 5 and steward-4 step 4.

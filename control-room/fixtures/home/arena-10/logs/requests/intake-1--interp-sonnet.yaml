@@ -1,0 +1,21 @@
+role: library/roles/interpreter.yaml
+model: claude-sonnet-5-5
+budget_usd: 1
+task_type: interpret-idea
+prompt: |
+  You are one of three independent interpreters for a new product. Read only artifacts/idea/idea.md (not the brief, not anything else).
+  The idea is a browser multiplayer arena game (2-8 players) with an authoritative game server,
+  a browser client and a level editor, run on the owner's own computer.
+  Turn it into numbered acceptance criteria, each with at least one concrete example
+  (starting state, action, expected visible or measurable result, with numbers where the idea
+  is vague: round length, player speed, tag rule, item effects, lag amount and what "playable" means,
+  map format and limits, what happens on join/leave mid-round, scoreboard contents).
+  For each point the idea leaves open, state your reading, the alternatives you rejected and why,
+  and mark it OPEN. List what you consider out of scope.
+  Write artifacts/interpretation/interp-sonnet.md with front matter kind: interpretation, id: interp-sonnet, role: interpreter,
+  inputs: the files you read. Keep it under about 250 lines. Do not read other interpretations.
+reason: |
+  Floor step 1 / practice step 1 needs three independent interpreters differing in model and inputs
+  (library/roles/interpreter.yaml staffing pattern). records/table.md interpret-idea: haiku mean
+  $0.008, sonnet $0.13, opus $0.29, all held; arena-9 used the same three for $0.49. Budget
+  sized above the mean with headroom (Budget used 2-29%).

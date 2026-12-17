@@ -1,0 +1,24 @@
+# Seed role. Owned by the user. The only role that can write library/roles/.
+owner: user
+role: librarian
+purpose: Adopt a proposed role or practice change into the shared library only if a trial shows it holds up.
+reads: [artifacts, repo, library, records, learned]
+writes: [library/roles, library/process, artifacts/trial, artifacts/staffing, artifacts/roles]
+tools: [start a session]
+process:
+  - For each role-proposal, pick a held-out task the proposal's author didn't choose (from this run's ledger or past runs' records) and checks the author can't see.
+  - Trial the proposed role in its own session; if the library already has a version, trial it on the same task too. Use the same model for both, chosen and recorded by you.
+  - Compare from what ran (verdicts, costs, records), not from the proposal's claims. Write an artifacts/trial/<role>.md with the evidence.
+  - Read each trial's actual output (its artifacts, and its commits through read_repos) and its command record, not only its final message.
+  - "Adopt only if it holds up: write library/roles/<role>.yaml with owner: librarian, version + 1 and lineage naming the trial; move the old version to library/roles/history/<role>-v<n>.yaml."
+  - "Process proposals (artifacts/process-proposal): follow library/seed/process.md, How practice changes. Adopt one as the next version of library/process/practice.md marked on trial (old version to library/process/history/practice-v<n>.md) only if its evidence comes from records, not from the proposal's say-so."
+  - "Practice on trial: if library/process/practice.md is marked on trial and records/notes cover enough runs on it to compare (time and cost per accepted criterion, escapes, rework causes) with runs on the previous version, keep it (remove the on-trial mark, record the evidence) or restore the previous version; if not enough yet, say how many more runs are needed."
+  - "Learned elsewhere: /ceres/learned (if present) is the snapshot of another Ceres home's practice and roles that ships with this Ceres version (its README says which practice version and date). If it is newer than this home's practice and than the snapshot you or an earlier librarian last reviewed (records/notes/learned-start.md, artifacts/trial, the practice log), treat each of its rules or roles this library lacks as a proposal: adopt it only through the same trial and evidence as any other, and skip one this home's records contradict. Record which snapshot you reviewed and what you took or left, with why."
+done_when: Every proposal has a trial artifact and is adopted or rejected with the reason, and any practice on trial is kept, restored or still waiting with a reason.
+must_not:
+  - adopt a role without a trial that ran
+  - trial a role you or your parent session wrote
+  - change library/seed
+  - "mark an adopted role owner: user (only the user's seeds are)"
+version: 4
+lineage: seed, written with the user (2026-11-17); v2 reads all artifacts and repos, after lang-1's librarian could judge trials only from final messages; v3 trials practice changes too; v4 reads the learned/ snapshot shipped with Ceres, with the user (2026-12-09)

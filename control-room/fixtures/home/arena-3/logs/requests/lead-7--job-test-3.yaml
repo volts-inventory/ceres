@@ -1,0 +1,6 @@
+job:
+  repo: arena
+  ref: build-4/main
+  command: "git log --oneline -3; git diff --stat 1132ff8..HEAD; git diff --stat 500b25f..HEAD -- . ':(exclude)tests' ':(exclude)README.md'; for i in 1 2 3; do npm test > /tmp/t$i.log 2>&1 || echo RUN_FAILED; tail -12 /tmp/t$i.log; done; echo DONE"
+  toolchain: browser
+reason: "steward-3 step 2 / handoff lead-6 step 2: independent offline 3x npm test on the fix-up branch build-4/main (4418865) before the merge; also prints the diff since 1132ff8 and non-test diff since 500b25f to confirm no product change."

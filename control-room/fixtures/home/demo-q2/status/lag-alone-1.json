@@ -1,0 +1,19 @@
+{
+  "state": "finished",
+  "started_at": 1795143294.574943,
+  "kind": "job",
+  "parent": "lead-2",
+  "team": "run",
+  "network": "none",
+  "repo": "arena",
+  "ref": "build-1/main",
+  "image": "aule-tc-arena-node:f7e89948fa54c1e1",
+  "command": "node /aule/tests/run.js slow lag",
+  "commit": "e810ce9e6470a9fd5868d7a2fb471631911998f4",
+  "tests": "artifacts/tests",
+  "reason": "triage-1 item 3 / practice v7: run the lag file alone on e810ce9 to classify the H6 standing-target ack timeout",
+  "cost_usd": 0,
+  "exit_code": 1,
+  "output": "PASS H1 bot-measured input->ack round trip at L ~ 300 ms (+ <=85 ms tick/broadcast); ~0 without lag\nPASS H5 F2 at L: tags/pickups identical on all 4 clients; scoreboards identical within 1.5 s of 0:00\nPASS H2 own avatar starts moving < 100 ms after key press at L (prediction)\nPASS H1 client-measured ping at L ~ 300 ms +-30\nPASS H3 60 s walk at L: own avatar never snapped back by more than 0.5 tile\nPASS H4 other players smooth: no frame jump >1 tile, within 1 tile of server position\nPASS H6 lag compensation: target 1.1 tiles away on tagger's screen, running at 5 tiles/s -> >= 18 of 20 tagged\nFAIL H6 lag compensation: target standing 1.1 tiles away -> >= 18 of 20 tagged: timeout (6000 ms) waiting for ack 128 (last seen ack 126, id 2) phase=playing clock=2798\n# slow: 1 failing, 208 s\n",
+  "finished_at": 1795143504.606943
+}

@@ -1,0 +1,14 @@
+{
+ "role": "library/roles/acceptance.yaml",
+ "model": "claude-sonnet-5-5",
+ "budget_usd": 2.5,
+ "repo": "arena",
+ "ref": "main",
+ "toolchain": "browser",
+ "task_type": "acceptance",
+ "after_sessions": [
+  "merge-2"
+ ],
+ "prompt": "Acceptance of arena main against artifacts/criteria-ledger-final/ledger.md. First read artifacts/merge/merge-2.md; if main was not moved to 441886588683ecc268b8d1f55f17d4be68c23677, say so in artifacts/acceptance/acceptance-2.md and stop. Environment: rm -rf /tmp/acc && cp -r /aule/repo /tmp/acc and run the product and tests there (the clone is read-only), with CHROMIUM_PATH=/usr/bin/chromium NODE_PATH=/usr/local/lib/node_modules. Weigh verdict/eval-2.md, verdict/eval-4.md, review/ (review-2), mutation-report/, ticket/advisory-500b25f.md (advisory, non-blocking) and ticket/merge-4418865-v2.md; run yourself the browser-only criteria eval-1 left UNTESTED (C3, C7a, C20, C37, C40, C44, C46, C47) with headless chromium. Write artifacts/acceptance/acceptance-2.md: accepted or not, every blocking finding tied to a ledger criterion.",
+ "reason": "process step 7, steward-3 step 3, steward-4 step 3; acceptance-1 stopped on its precondition. Sonnet $2.5 as acceptance-1."
+}

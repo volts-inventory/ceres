@@ -1,0 +1,17 @@
+role: library/roles/reviewer.yaml
+model: claude-opus-5-5
+budget_usd: 3
+continue_from: review-1
+repo: arena
+ref: build-2/main
+task_type: review-code
+reason: |
+  Handoff lead-3 step 3: re-check of the fix diff on the final candidate (practice: merge only on a review without a blocking finding on the same sha). continue_from review-1 keeps its findings context; review-1 used $1.59.
+prompt: |
+  The builder has made a fix round. Review the diff 53ee4b7..500b25f on arena (your clone is at ref build-2/main; run `git checkout -B main` if you need a local main).
+  For each of your earlier findings F1-F7, say whether the change resolves it, with evidence (code reference and, where you can, a test you ran).
+  Then review the new code itself for correctness and security issues, especially: server/ws.js frame/fragment limits and
+  ping handling (can a well-behaved client be disconnected? can memory still grow?), the token takeover path (can a
+  token be used to hijack another player? any leak of sockets/timers?), the lag-compensation history and RTT cap, and the
+  editor overwrite flow (?overwrite=1, path traversal).
+  Write your review artifact as before (new id review-2), marking each finding blocking or not with its ledger criterion.

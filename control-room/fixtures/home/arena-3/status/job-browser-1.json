@@ -1,0 +1,17 @@
+{
+  "state": "finished",
+  "started_at": 1795021768.2068312,
+  "kind": "job",
+  "parent": "lead-3",
+  "team": "run",
+  "network": "none",
+  "repo": "arena",
+  "ref": "build-1/main",
+  "image": "aule-tc-browser:6f98f2e92222c79d",
+  "command": "chromium --version && node -e \"const {chromium}=require('playwright-core');(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});const p=await b.newPage();await p.setContent('<h1>ok</h1>');console.log(await p.textContent('h1'));await b.close()})().catch(e=>{console.error(e);process.exit(1)})\"",
+  "reason": "lead-3: verify the browser toolchain (headless chromium + playwright-core, offline) before naming it for builder/evaluator; steward-1 step 5 browser gap.",
+  "cost_usd": 0,
+  "exit_code": 0,
+  "output": "Chromium 156.0.8078.79 built on Debian GNU/Linux 12 (bookworm)\nok\n",
+  "finished_at": 1795021770.216265
+}

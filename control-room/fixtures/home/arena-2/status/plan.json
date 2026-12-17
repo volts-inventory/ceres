@@ -1,0 +1,17 @@
+{
+  "seen_at": 1794985387.631715,
+  "status": "allowed_warning",
+  "windows": {
+    "five_hour": {
+      "used": 0.96,
+      "status": "allowed_warning",
+      "resets_at": 1794987000
+    },
+    "seven_day": {
+      "used": 0.35,
+      "status": "allowed",
+      "resets_at": 1795143600
+    }
+  },
+  "paused_until": 1794987060.0
+}

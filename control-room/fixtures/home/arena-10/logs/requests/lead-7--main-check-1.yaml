@@ -1,0 +1,6 @@
+job:
+  repo: arena
+  ref: main
+  command: "git rev-parse HEAD && git log --oneline -3"
+  toolchain: arena-node
+reason: "Confirm main == cdbcacc after merge-2 before acceptance (handoff lead-6 step 1); $0 job."

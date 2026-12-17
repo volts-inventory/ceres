@@ -1,0 +1,1182 @@
+{
+ "arena-10": {
+  "baseline": {
+   "costUsd": [
+    34.32,
+    34.32
+   ],
+   "minutes": [
+    325,
+    325
+   ],
+   "n": 1,
+   "runs": [
+    "arena-3"
+   ]
+  },
+  "counts": {
+   "jobs": 8,
+   "roles": 16,
+   "sessions": 36,
+   "working": 0
+  },
+  "lanes": [
+   [
+    "spec",
+    "intake",
+    [
+     "intake-1",
+     "intake-2",
+     "intake-3",
+     "intake-4"
+    ]
+   ],
+   [
+    "spec",
+    "interpreter",
+    [
+     "interp-haiku",
+     "interp-sonnet",
+     "interp-opus"
+    ]
+   ],
+   [
+    "spec",
+    "ledger-reviewer",
+    [
+     "ledger-review-1"
+    ]
+   ],
+   [
+    "spec",
+    "panelist",
+    [
+     "panel-haiku",
+     "panel-sonnet",
+     "panel-opus"
+    ]
+   ],
+   [
+    "team",
+    "lead",
+    [
+     "lead-1",
+     "lead-2",
+     "lead-3",
+     "lead-4",
+     "lead-5",
+     "lead-6",
+     "lead-7"
+    ]
+   ],
+   [
+    "team",
+    "steward",
+    [
+     "steward-1",
+     "steward-2"
+    ]
+   ],
+   [
+    "build",
+    "main-builder",
+    [
+     "build-1",
+     "build-2"
+    ]
+   ],
+   [
+    "build",
+    "qa",
+    [
+     "qa-1",
+     "qa-2"
+    ]
+   ],
+   [
+    "check",
+    "job",
+    [
+     "suite-fast-1",
+     "suite-slow-1",
+     "offline-a1-1",
+     "lag-alone-1",
+     "suite-fast-2",
+     "suite-slow-2",
+     "offline-a1-2",
+     "main-check-1"
+    ]
+   ],
+   [
+    "check",
+    "reviewer",
+    [
+     "review-1",
+     "review-2"
+    ]
+   ],
+   [
+    "check",
+    "evaluator-brief-only",
+    [
+     "eval-brief-1"
+    ]
+   ],
+   [
+    "check",
+    "evaluator",
+    [
+     "eval-1",
+     "eval-2"
+    ]
+   ],
+   [
+    "check",
+    "mutation",
+    [
+     "mutation-1"
+    ]
+   ],
+   [
+    "check",
+    "retrospective",
+    [
+     "retro-1"
+    ]
+   ],
+   [
+    "check",
+    "librarian",
+    [
+     "lib-1",
+     "lib-2"
+    ]
+   ],
+   [
+    "ship",
+    "merger",
+    [
+     "merge-1",
+     "merge-2"
+    ]
+   ],
+   [
+    "ship",
+    "acceptance",
+    [
+     "accept-1"
+    ]
+   ]
+  ],
+  "later": [
+   "lib-2"
+  ],
+  "outcome": "accepted",
+  "phases": [
+   [
+    "idea",
+    "done",
+    0,
+    false
+   ],
+   [
+    "spec",
+    "done",
+    0,
+    false
+   ],
+   [
+    "build",
+    "done",
+    0,
+    false
+   ],
+   [
+    "check",
+    "done",
+    1,
+    false
+   ],
+   [
+    "ship",
+    "done",
+    0,
+    true
+   ],
+   [
+    "learn",
+    "done",
+    0,
+    false
+   ]
+  ],
+  "questions": [],
+  "reqRows": [
+   [
+    "A1",
+    "passing"
+   ],
+   [
+    "A2",
+    "passing"
+   ],
+   [
+    "A3",
+    "passing"
+   ],
+   [
+    "A4",
+    "passing"
+   ],
+   [
+    "B1",
+    "passing"
+   ],
+   [
+    "B2",
+    "passing"
+   ],
+   [
+    "B3",
+    "passing"
+   ],
+   [
+    "B4",
+    "passing"
+   ],
+   [
+    "B5",
+    "passing"
+   ],
+   [
+    "B6",
+    "passing"
+   ],
+   [
+    "B7",
+    "passing"
+   ],
+   [
+    "B8",
+    "passing"
+   ]
+  ],
+  "reqs": {
+   "commit": "cdbcacc",
+   "failing": 0,
+   "notYet": 5,
+   "onMain": true,
+   "passing": 58,
+   "total": 63
+  },
+  "state": "ended",
+  "story": [
+   [
+    "finish",
+    "learn",
+    "Librarian finished in 1 min",
+    false
+   ],
+   [
+    "start",
+    "learn",
+    "Librarian started",
+    true
+   ],
+   [
+    "finish",
+    "learn",
+    "Librarian finished in 1 min",
+    false
+   ],
+   [
+    "start",
+    "learn",
+    "Librarian started",
+    true
+   ],
+   [
+    "finish",
+    "learn",
+    "Retro finished in 1 min",
+    false
+   ],
+   [
+    "start",
+    "learn",
+    "Retro started",
+    true
+   ],
+   [
+    "finish",
+    "ship",
+    "Acceptance finished in 6 min",
+    false
+   ],
+   [
+    "finish",
+    "check",
+    "Mutation tests finished in 6 min",
+    false
+   ],
+   [
+    "finish",
+    "build",
+    "Lead finished in 2 min",
+    true
+   ],
+   [
+    "start",
+    "ship",
+    "Acceptance started",
+    true
+   ],
+   [
+    "tests",
+    "check",
+    "Test job main-check-1: e810ce9 Client prediction: apply last-sent direction per frame, reconcile on real applied time (ack\u2026",
+    false
+   ],
+   [
+    "merge",
+    "ship",
+    "Merged to main",
+    false
+   ],
+   [
+    "finish",
+    "ship",
+    "Merger finished in 0 min",
+    false
+   ],
+   [
+    "start",
+    "ship",
+    "Merger started",
+    true
+   ],
+   [
+    "finish",
+    "check",
+    "Evaluators finished in 0 min",
+    false
+   ]
+  ],
+  "summary": {
+   "checks": [
+    "F6 Firefox clause: open the game in current desktop Firefox with 8 players (8 tabs or machines) and confirm the fps is = 30."
+   ],
+   "headline": "No row fails. 78 rows pass on direct evidence.",
+   "lines": [
+    "1 fix round after the first build.",
+    "A merge was refused (main not moved) before the final merge.",
+    "The librarian wrote 2 trials for the next runs."
+   ],
+   "outcome": "accepted",
+   "proven": 58,
+   "total": 63
+  },
+  "title": "A small online multiplayer arena game for 2 to 8 players, played in the browser."
+ },
+ "arena-2": {
+  "baseline": {
+   "costUsd": [
+    26.73,
+    34.32
+   ],
+   "minutes": [
+    136,
+    325
+   ],
+   "n": 2,
+   "runs": [
+    "arena-10",
+    "arena-3"
+   ]
+  },
+  "counts": {
+   "jobs": 0,
+   "roles": 1,
+   "sessions": 1,
+   "working": 1
+  },
+  "lanes": [
+   [
+    "spec",
+    "intake",
+    [
+     "intake-1"
+    ]
+   ]
+  ],
+  "later": [],
+  "outcome": "stopped",
+  "phases": [
+   [
+    "idea",
+    "done",
+    0,
+    false
+   ],
+   [
+    "spec",
+    "current",
+    0,
+    false
+   ],
+   [
+    "build",
+    "todo",
+    0,
+    false
+   ],
+   [
+    "check",
+    "todo",
+    0,
+    false
+   ],
+   [
+    "ship",
+    "todo",
+    0,
+    false
+   ],
+   [
+    "learn",
+    "todo",
+    0,
+    false
+   ]
+  ],
+  "questions": [],
+  "reqRows": [],
+  "reqs": {
+   "commit": null,
+   "failing": 0,
+   "notYet": 0,
+   "onMain": false,
+   "passing": 0,
+   "total": 0
+  },
+  "state": "no-launcher",
+  "story": [
+   [
+    "start",
+    "spec",
+    "Intake started",
+    true
+   ]
+  ],
+  "summary": null,
+  "title": "A small online multiplayer arena game for 2 to 8 players, played in the browser."
+ },
+ "arena-3": {
+  "baseline": {
+   "costUsd": [
+    26.73,
+    26.73
+   ],
+   "minutes": [
+    136,
+    136
+   ],
+   "n": 1,
+   "runs": [
+    "arena-10"
+   ]
+  },
+  "counts": {
+   "jobs": 4,
+   "roles": 16,
+   "sessions": 48,
+   "working": 0
+  },
+  "lanes": [
+   [
+    "spec",
+    "intake",
+    [
+     "intake-1",
+     "intake-2",
+     "intake-3",
+     "intake-4"
+    ]
+   ],
+   [
+    "spec",
+    "interpreter",
+    [
+     "interp-opus",
+     "interp-sonnet",
+     "interp-haiku"
+    ]
+   ],
+   [
+    "spec",
+    "ledger-reviewer",
+    [
+     "ledger-review-1"
+    ]
+   ],
+   [
+    "spec",
+    "panelist",
+    [
+     "panel-opus",
+     "panel-sonnet",
+     "panel-haiku"
+    ]
+   ],
+   [
+    "team",
+    "lead",
+    [
+     "lead-1",
+     "lead-2",
+     "lead-3",
+     "lead-4",
+     "lead-5",
+     "lead-6",
+     "lead-7",
+     "lead-8",
+     "lead-9",
+     "lead-10"
+    ]
+   ],
+   [
+    "team",
+    "steward",
+    [
+     "steward-1",
+     "steward-2",
+     "steward-3",
+     "steward-4",
+     "steward-5"
+    ]
+   ],
+   [
+    "build",
+    "qa",
+    [
+     "qa-1",
+     "qa-2",
+     "qa-3",
+     "qa-4"
+    ]
+   ],
+   [
+    "build",
+    "main-builder",
+    [
+     "build-1",
+     "build-2",
+     "build-3",
+     "build-4"
+    ]
+   ],
+   [
+    "check",
+    "job",
+    [
+     "job-test-1",
+     "job-browser-1",
+     "job-test-2",
+     "job-test-3"
+    ]
+   ],
+   [
+    "check",
+    "evaluator",
+    [
+     "eval-1",
+     "eval-2",
+     "eval-3",
+     "eval-4"
+    ]
+   ],
+   [
+    "check",
+    "reviewer",
+    [
+     "review-1",
+     "review-2"
+    ]
+   ],
+   [
+    "check",
+    "evaluator-brief-only",
+    [
+     "brief-1"
+    ]
+   ],
+   [
+    "check",
+    "mutation",
+    [
+     "mutation-1"
+    ]
+   ],
+   [
+    "check",
+    "retrospective",
+    [
+     "retro-1"
+    ]
+   ],
+   [
+    "check",
+    "librarian",
+    [
+     "librarian-1"
+    ]
+   ],
+   [
+    "ship",
+    "merger",
+    [
+     "merge-1",
+     "merge-2"
+    ]
+   ],
+   [
+    "ship",
+    "acceptance",
+    [
+     "acceptance-1",
+     "acceptance-2"
+    ]
+   ]
+  ],
+  "later": [],
+  "outcome": "accepted",
+  "phases": [
+   [
+    "idea",
+    "done",
+    0,
+    false
+   ],
+   [
+    "spec",
+    "done",
+    0,
+    false
+   ],
+   [
+    "build",
+    "done",
+    0,
+    false
+   ],
+   [
+    "check",
+    "done",
+    3,
+    false
+   ],
+   [
+    "ship",
+    "done",
+    0,
+    true
+   ],
+   [
+    "learn",
+    "done",
+    0,
+    false
+   ]
+  ],
+  "questions": [],
+  "reqRows": [
+   [
+    "1",
+    "not-yet"
+   ],
+   [
+    "2",
+    "not-yet"
+   ],
+   [
+    "3",
+    "not-yet"
+   ],
+   [
+    "4",
+    "not-yet"
+   ],
+   [
+    "5",
+    "not-yet"
+   ],
+   [
+    "6",
+    "not-yet"
+   ],
+   [
+    "7",
+    "not-yet"
+   ],
+   [
+    "8",
+    "not-yet"
+   ],
+   [
+    "9",
+    "not-yet"
+   ],
+   [
+    "10",
+    "not-yet"
+   ],
+   [
+    "11",
+    "not-yet"
+   ],
+   [
+    "12",
+    "not-yet"
+   ]
+  ],
+  "reqs": {
+   "commit": null,
+   "failing": 0,
+   "notYet": 56,
+   "onMain": false,
+   "passing": 0,
+   "total": 56
+  },
+  "state": "ended",
+  "story": [
+   [
+    "finish",
+    "build",
+    "Lead finished in 0 min",
+    true
+   ],
+   [
+    "finish",
+    "learn",
+    "Librarian finished in 1 min",
+    false
+   ],
+   [
+    "start",
+    "learn",
+    "Librarian started",
+    true
+   ],
+   [
+    "finish",
+    "learn",
+    "Retro finished in 1 min",
+    false
+   ],
+   [
+    "finish",
+    "build",
+    "Lead finished in 1 min",
+    true
+   ],
+   [
+    "start",
+    "learn",
+    "Retro started",
+    true
+   ],
+   [
+    "finish",
+    "ship",
+    "Acceptance finished in 4 min",
+    false
+   ],
+   [
+    "start",
+    "ship",
+    "Acceptance started",
+    true
+   ],
+   [
+    "merge",
+    "ship",
+    "Merged to main",
+    false
+   ],
+   [
+    "finish",
+    "ship",
+    "Merger finished in 0 min",
+    false
+   ],
+   [
+    "start",
+    "ship",
+    "Merger started",
+    true
+   ],
+   [
+    "finish",
+    "check",
+    "Evaluators finished in 36 min",
+    false
+   ],
+   [
+    "finish",
+    "build",
+    "Steward finished in 1 min",
+    true
+   ],
+   [
+    "finish",
+    "build",
+    "Lead finished in 2 min",
+    true
+   ],
+   [
+    "start",
+    "check",
+    "Evaluators started",
+    true
+   ]
+  ],
+  "summary": {
+   "checks": [],
+   "headline": "",
+   "lines": [
+    "3 fix rounds after the first build.",
+    "A merge was refused (main not moved) before the final merge.",
+    "The librarian wrote 1 trial for the next runs."
+   ],
+   "outcome": "accepted",
+   "proven": 0,
+   "total": 56
+  },
+  "title": "A small online multiplayer arena game for 2 to 8 players, played in the browser."
+ },
+ "demo-q2": {
+  "baseline": {
+   "costUsd": [
+    26.73,
+    34.32
+   ],
+   "minutes": [
+    136,
+    325
+   ],
+   "n": 2,
+   "runs": [
+    "arena-10",
+    "arena-3"
+   ]
+  },
+  "counts": {
+   "jobs": 7,
+   "roles": 11,
+   "sessions": 25,
+   "working": 3
+  },
+  "lanes": [
+   [
+    "spec",
+    "intake",
+    [
+     "intake-1",
+     "intake-2",
+     "intake-3",
+     "intake-4"
+    ]
+   ],
+   [
+    "spec",
+    "interpreter",
+    [
+     "interp-haiku",
+     "interp-sonnet",
+     "interp-opus"
+    ]
+   ],
+   [
+    "spec",
+    "ledger-reviewer",
+    [
+     "ledger-review-1"
+    ]
+   ],
+   [
+    "spec",
+    "panelist",
+    [
+     "panel-haiku",
+     "panel-sonnet",
+     "panel-opus"
+    ]
+   ],
+   [
+    "team",
+    "lead",
+    [
+     "lead-1",
+     "lead-2",
+     "lead-3",
+     "lead-4"
+    ]
+   ],
+   [
+    "team",
+    "steward",
+    [
+     "steward-1",
+     "steward-2"
+    ]
+   ],
+   [
+    "build",
+    "main-builder",
+    [
+     "build-1",
+     "build-2"
+    ]
+   ],
+   [
+    "build",
+    "qa",
+    [
+     "qa-1",
+     "qa-2"
+    ]
+   ],
+   [
+    "check",
+    "job",
+    [
+     "suite-fast-1",
+     "suite-slow-1",
+     "offline-a1-1",
+     "lag-alone-1",
+     "suite-fast-2",
+     "suite-slow-2",
+     "offline-a1-2"
+    ]
+   ],
+   [
+    "check",
+    "reviewer",
+    [
+     "review-1",
+     "review-2"
+    ]
+   ],
+   [
+    "check",
+    "evaluator-brief-only",
+    [
+     "eval-brief-1"
+    ]
+   ],
+   [
+    "check",
+    "evaluator",
+    [
+     "eval-1"
+    ]
+   ]
+  ],
+  "later": [],
+  "outcome": "stopped",
+  "phases": [
+   [
+    "idea",
+    "done",
+    0,
+    false
+   ],
+   [
+    "spec",
+    "done",
+    0,
+    false
+   ],
+   [
+    "build",
+    "done",
+    0,
+    false
+   ],
+   [
+    "check",
+    "current",
+    1,
+    false
+   ],
+   [
+    "ship",
+    "todo",
+    0,
+    false
+   ],
+   [
+    "learn",
+    "todo",
+    0,
+    false
+   ]
+  ],
+  "questions": [
+   "Approve the criteria ledger for the browser arena game"
+  ],
+  "reqRows": [
+   [
+    "A1",
+    "passing"
+   ],
+   [
+    "A2",
+    "passing"
+   ],
+   [
+    "A3",
+    "passing"
+   ],
+   [
+    "A4",
+    "passing"
+   ],
+   [
+    "B1",
+    "passing"
+   ],
+   [
+    "B2",
+    "passing"
+   ],
+   [
+    "B3",
+    "passing"
+   ],
+   [
+    "B4",
+    "passing"
+   ],
+   [
+    "B5",
+    "passing"
+   ],
+   [
+    "B6",
+    "passing"
+   ],
+   [
+    "B7",
+    "passing"
+   ],
+   [
+    "B8",
+    "passing"
+   ]
+  ],
+  "reqs": {
+   "commit": "cdbcacc",
+   "failing": 0,
+   "notYet": 5,
+   "onMain": false,
+   "passing": 58,
+   "total": 63
+  },
+  "state": "no-launcher",
+  "story": [
+   [
+    "start",
+    "check",
+    "Evaluators started",
+    true
+   ],
+   [
+    "tests",
+    "check",
+    "Test job suite-slow-2: 29 pass",
+    false
+   ],
+   [
+    "tests",
+    "check",
+    "Test job suite-fast-2: 47 pass",
+    false
+   ],
+   [
+    "start",
+    "check",
+    "Reviewer started",
+    true
+   ],
+   [
+    "tests",
+    "check",
+    "Test job offline-a1-2: editorhttp=200",
+    false
+   ],
+   [
+    "finish",
+    "build",
+    "Builder finished in 20 min",
+    false
+   ],
+   [
+    "finish",
+    "build",
+    "Steward finished in 1 min",
+    true
+   ],
+   [
+    "finish",
+    "build",
+    "Lead finished in 2 min",
+    true
+   ],
+   [
+    "start",
+    "check",
+    "Fix round 1 started",
+    false
+   ],
+   [
+    "finish",
+    "check",
+    "Reviewer finished in 24 min",
+    false
+   ],
+   [
+    "finish",
+    "check",
+    "Brief-only evaluator finished in 12 min",
+    false
+   ],
+   [
+    "finish",
+    "build",
+    "QA finished in 3 min",
+    false
+   ],
+   [
+    "finish",
+    "build",
+    "Lead finished in 10 min",
+    true
+   ],
+   [
+    "start",
+    "build",
+    "QA started",
+    true
+   ],
+   [
+    "tests",
+    "check",
+    "Test job lag-alone-1: 7 pass, 1 failing",
+    false
+   ]
+  ],
+  "summary": null,
+  "title": "A small online multiplayer arena game for 2 to 8 players, played in the browser."
+ }
+}

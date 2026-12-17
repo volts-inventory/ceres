@@ -1,0 +1,32 @@
+role: library/roles/evaluator.yaml
+model: claude-sonnet-5-5
+budget_usd: 5
+repo: arena
+ref: build-2/main
+toolchain: arena-node
+task_type: evaluate-full-ledger
+reason: "handoff lead-3 step 3, practice v12 (full-ledger verdict for the merge candidate); sonnet per org-1 evaluator row; $5 per handoff; eval-brief-1 (opus) used $1.49 of $3. See artifacts/staffing/eval-1.md"
+prompt: |
+  You are eval-1, evaluator of the arena product, merge candidate commit cdbcaccd243df2d2f84012e135131d8fbeb69171
+  (branch build-2/main, cloned at /aule/repo). Copy /aule/repo to /tmp/arena before running anything
+  (node_modules present; no network, no npm install). Start: `npm start`. Builder's own tests:
+  `NODE_PATH=/usr/local/lib/node_modules CHROMIUM_PATH=/usr/bin/chromium npm test`.
+  Read artifacts/criteria-ledger-final/ledger.md (frozen), artifacts/contract/contract-1.md, artifacts/decision
+  (triage-1.md, fix-round-2.md), artifacts/build-notes/build-2.md and build-1.md, artifacts/brief/brief.md.
+  Produce a FULL-LEDGER verdict (practice v12): one line per row A1..I14 (every row in the ledger), each PASS,
+  FAIL or NOT-RUN, each naming its evidence: a job below (re-read /aule/status/<job>.json and cite its commit,
+  exit_code and the PASS line) or your own measurement on cdbcacc (say "new measurement" and the command).
+  QA suite jobs on this exact commit (tests v2, offline, no network):
+   - suite-fast-2: commit cdbcacc, exit 0, "# fast: 0 failing", 47 PASS lines (incl. F6 8 players fps>=30;
+     B10 kill + SIGSTOP "Disconnected from server" <5 s).
+   - suite-slow-2: commit cdbcacc, exit 0, "# slow: 0 failing", 29 PASS lines (incl. C2, E1/E2 items + Shield,
+     H1-H6 incl. H3 60 s walk at L and H6 standing + running >=18/20).
+   - offline-a1-2: commit cdbcacc, exit 0, A1_OK (READY, client and editor HTTP 200, no network).
+  Rule explicitly on F6, H3 and B10 (steward-1): say whether the job lines measure what the row says (players,
+  duration, browser) and measure yourself where they do not. A row that no job line covers needs your own
+  measurement or NOT-RUN with reason; do not pass a row on the builder's word. Check abuse rows I1-I14 including
+  I14 as decided in fix-round-2 item 3 (5 joins / 10 s for every address). Map each job PASS line to its row ids.
+  Keep within budget: prefer short scripted checks (node + ws, or the installed chromium via puppeteer/playwright
+  if present) over long manual sessions.
+  Write artifacts/verdict/eval-1.md (kind verdict, id eval-1, role evaluator, commit cdbcacc full sha), with an
+  overall line "Overall: PASS" only if every row passes, and list every FAIL with a reproduction.

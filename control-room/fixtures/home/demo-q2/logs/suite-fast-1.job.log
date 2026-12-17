@@ -1,0 +1,48 @@
+PASS B10 UI: server killed -> "Disconnected from server" < 5 s
+PASS B1 UI: empty name -> "Enter a name"; join shows map + own avatar <1 s; duplicate gets (2); waiting message
+PASS G6 lobby dropdown lists maps in maps/; picking another between rounds -> next round on it
+PASS B8 UI: when the other leaves -> scoreboard with "(left)" row within 3 s, columns rank,name,score,tags,tagged,items, winner highlighted
+PASS B10 UI: server frozen (SIGSTOP) -> "Disconnected from server" < 5 s
+PASS F6 8 players: fps >= 30, 8 distinct colours, name labels
+PASS F5 HUD: countdown text, clock 3:00 mm:ss, own score, top-3 with names + scores
+PASS B2 UI: name <b>x</b> shown literally in HUD, nothing bold, no script
+PASS C1 UI keys: WASD and arrows move the own avatar (~5 tiles/s)
+PASS A1 start prints URLs + READY within 10 s; client/editor load; no non-local requests
+PASS A2 PORT env overrides default; --host default reachable on non-loopback address
+PASS A3 default ./maps has arena1 (24x16, >=4 spawns, >=3 items)
+PASS A4 --round-seconds 30 starts clock at 30; default 180
+PASS G5 bad/oversized/garbage map files are skipped with a message, server runs
+PASS G1 editor: default 24x16 grid, palette tools, click and drag paint; saved file has the tiles
+PASS G2 editor: size 10-64 enforced with message and old size kept; resize keeps tiles that fit
+PASS G9 editor: Ctrl+Z / Ctrl+Y undo/redo of >= 20 steps
+PASS G4 editor: open saved map shows the saved tiles; saving unchanged gives same tiles
+PASS G3 editor: invalid saves refused with named problem, no file; bad names; overwrite asks to confirm
+PASS G3 valid save -> 201 + file; list/get; overwrite needs ?overwrite=1; invalid saves named + no file
+PASS G8 non-loopback save -> 403 "Saving is only allowed on the host", no file; loopback ok
+PASS I9 save body >100 KB -> 413; 20 saves in 1 s -> 1 accepted, rest 429; invalid not written
+PASS I9 at 200 map files: new name -> 507 "Map limit reached (200)", overwrite still OK, list <=200 names
+PASS I13 URL>2 KB -> 414; headers>16 KB -> 431; body >1 KB elsewhere -> 413; server alive
+PASS I11 more than 20 open HTTP connections per address closed; other address still answered
+PASS B1 join with name: welcome<1 s with map, trimmed, duplicates get suffix, long name shortened, empty rejected
+PASS I12 name over 16 chars rejected; control characters removed
+PASS B2 names stored/sent as literal text
+PASS B3 9th player refused "Game is full (8/8)", 8 unchanged
+PASS B4 one player: waiting, no round clock
+PASS B6 mid-round join: placed at once, 0 scores, clock within 1 s
+PASS B7 leaver removed from others within 3 s; final row kept "(left)" with scores
+PASS B8 fewer than 2 players: round ends with scoreboard within 3 s, then waiting
+PASS B9 rejoin = new player, 0 scores, old row stays (left)
+PASS B10 server killed: bot socket closes quickly
+PASS D3 score = +1 per tag made; being tagged costs nothing
+PASS D4 ranking: higher score first, then fewer tagged; ranks 1,2,3
+PASS F3 scoreboard has rank,name,score,tags,tagged,items,left; same rows & order on every screen
+PASS H5 every tag shown on one screen is shown on all
+PASS F4 scores reset each round
+PASS I1 max 4 WS per non-loopback IP (rest refused <1 s, others can join); loopback may hold 10
+PASS I3/C4 client-reported position/score/time/tags ignored
+PASS I4 64 KB / >1 KB frames dropped, not parsed; server alive
+PASS I5 600 inputs/s for 4 s: speed on others' screens <= 5 tiles/s; others keep >=20 updates/s
+PASS I6 >10 malformed messages in 10 s -> disconnect; other players unaffected; never crashes
+PASS I8 fragmented message >1 KB or >16 fragments -> connection closed; 100k zero-length frames survived
+PASS I14 at most 5 joins per 10 s per address; scoreboard keeps <=32 rows
+# fast: 0 failing, 56 s

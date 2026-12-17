@@ -1,0 +1,9 @@
+PASS H1 bot-measured input->ack round trip at L ~ 300 ms (+ <=85 ms tick/broadcast); ~0 without lag
+PASS H5 F2 at L: tags/pickups identical on all 4 clients; scoreboards identical within 1.5 s of 0:00
+PASS H2 own avatar starts moving < 100 ms after key press at L (prediction)
+PASS H1 client-measured ping at L ~ 300 ms +-30
+PASS H3 60 s walk at L: own avatar never snapped back by more than 0.5 tile
+PASS H4 other players smooth: no frame jump >1 tile, within 1 tile of server position
+PASS H6 lag compensation: target 1.1 tiles away on tagger's screen, running at 5 tiles/s -> >= 18 of 20 tagged
+FAIL H6 lag compensation: target standing 1.1 tiles away -> >= 18 of 20 tagged: timeout (6000 ms) waiting for ack 128 (last seen ack 126, id 2) phase=playing clock=2798
+# slow: 1 failing, 208 s

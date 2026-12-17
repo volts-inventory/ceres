@@ -1,0 +1,4 @@
+cdbcaccd243df2d2f84012e135131d8fbeb69171
+cdbcacc Server tick dt clamp 1 s to match client prediction
+41f7ebe build-2: FIFO lag queues (H6 ack stall), R1 static lookup + always answer, R2 ws count leak, R3 5 joins/10 s everywhere, distinct spawns, editor drag interpolation, fit-to-window view + scoreboard overlay, bad-name skip log, R4 map spam
+e810ce9 Client prediction: apply last-sent direction per frame, reconcile on real applied time (ackMs), depenetrate after corrections

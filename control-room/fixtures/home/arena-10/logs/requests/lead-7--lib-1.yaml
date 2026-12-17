@@ -1,0 +1,10 @@
+role: library/seed/librarian.yaml
+model: claude-sonnet-5-5
+budget_usd: 3
+task_type: librarian
+after_sessions: [retro-1]
+reason: "Floor step 15; after retro-1 so its proposals exist. Sonnet: records/table.md librarian sonnet mean $0.28 (10%). See artifacts/staffing/lib-1.md."
+prompt: |
+  You are lib-1, the librarian for this arena run. Trial the role-proposal and process-proposal artifacts in
+  /aule/artifacts (including those retro-1 wrote) per your role and library/seed/process.md "How practice
+  changes", citing records/notes for this run (written by retro-1) and earlier arena runs.

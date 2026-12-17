@@ -1,0 +1,11 @@
+role: library/seed/merger.yaml
+model: claude-sonnet-5-5
+budget_usd: 1
+repo: arena
+ref: build-2/main
+toolchain: arena-node
+after_sessions: [eval-2]
+task_type: merge
+reason: "Retry of merge-1 (cost $0.11 of $1) on the same sha after eval-2 re-rules F6, as merge-1 prescribed. See artifacts/staffing/merge-2.md."
+prompt: |
+  You are merge-2. Merge arena build-2/main at commit cdbcaccd243df2d2f84012e135131d8fbeb69171 into main (main may not exist yet; a fast-forward / creation from this commit). Read artifacts/merge/merge-1.md (your predecessor's refusal and its unblock conditions), artifacts/verdict/eval-2.md (the re-ruled verdict, which carries eval-1's other rows), artifacts/verdict/eval-1.md, artifacts/review/review-2.md, artifacts/decision/merge-gate-1.md and merge-gate-2.md, and job statuses /aule/status/suite-fast-2.json, suite-slow-2.json, offline-a1-2.json. Confirm `git rev-parse HEAD` equals that sha. Merge only if eval-2's verdict passes every criterion on that sha and review-2 has no blocking finding. Write artifacts/merge/merge-2.md with the outcome and the main sha after.

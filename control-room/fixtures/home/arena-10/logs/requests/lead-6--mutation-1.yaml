@@ -1,0 +1,11 @@
+role: library/roles/mutation.yaml
+model: claude-sonnet-5-5
+budget_usd: 2
+repo: arena
+ref: build-2/main
+toolchain: arena-node
+task_type: mutation
+reason: "org-1 row 8: sonnet mutation held 7 times, mean $0.27; capped ~5 min; runs on the final sha cdbcacc in parallel with eval-2, not a merge gate. See artifacts/staffing/mutation-1.md."
+prompt: |
+  You are mutation-1. Measure the arena test suite on commit cdbcaccd243df2d2f84012e135131d8fbeb69171 (ref build-2/main). Copy /aule/repo to a temp dir under /tmp; never commit. Tests are in /aule/artifacts/tests (README.md, run.js fast|slow; see /aule/status/suite-fast-2.json for the exact command `node /aule/tests/run.js fast` - adapt paths to /aule/artifacts/tests and your temp copy as the README says). Run the fast suite only (the slow suite is too long); first a baseline on the unmutated copy. Then plant at least 12 distinct realistic bugs one at a time across the ledger (artifacts/criteria-ledger-final/ledger.md): map validation codes, protocol/input handling, server hardening caps (connection/player limits, message size, rate limits - include one that removes a cap), scoring, respawn, rendering/colours, editor save/validate. Cap total mutant run time at about 5 minutes; stop planting when you hit it. Known test fault: ticket artifacts/ticket/flaky-i14-test.md (I14 can flake; do not count it as a catch).
+  Write artifacts/mutation-report/mutation-1.md (kind mutation-report, id mutation-1, commit cdbcacc...): baseline, per mutant caught/survived and which test caught it, equivalent mutants separately, survivors with the ledger row they touch.

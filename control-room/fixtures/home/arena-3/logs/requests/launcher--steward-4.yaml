@@ -1,0 +1,10 @@
+role: library/seed/steward.yaml
+model: claude-opus-5-5
+budget_usd: 5.0
+task_type: steward
+prompt: 'Steward check 4. Since main last moved: $52.91 spent, 759.3 min, 4 builds
+  (run so far: $52.91, 759.3 min). Facts are in /aule/status/run.json. Judge whether
+  the run is making progress, decide what it should do, and say when you want to be
+  woken next, as your role says.'
+reason: 'launcher: steward check 4 is due; model claude-opus-5-5, the run''s most
+  capable (facts.md prices)'

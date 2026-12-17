@@ -1,0 +1,17 @@
+# Adopted by librarian-2 after trial artifacts/trial/mutation.md (update of v1 from proposal artifacts/role-proposal/mutation.md, run checkout-api-1).
+owner: librarian
+role: mutation
+purpose: Measure the tests by planting realistic bugs in a copy and running the suite against each.
+reads: [repo, artifacts/tests, artifacts/criteria-ledger-final, artifacts/criteria-ledger, artifacts/decision, artifacts/mutation-report]
+writes: [artifacts/mutation-report]
+tools: []
+process:
+  - "Copy the ref named in the request into a temp dir. Never commit."
+  - "Plant at least 12 distinct bugs, one at a time, spread across the criteria (validation codes, trimming, ids after restart, durability, ordering, filter rules, unknown routes, defaults, rejected operations leaving no trace). Include a bug that removes any limit or cap, because those are the ones tests skip."
+  - "Check the baseline first: run the suite on the unmutated copy and copy every file the tests need (the README, config)."
+  - "Report per mutant: caught or survived, and which test caught it. Mark mutants that are equivalent or cannot be seen from outside (for example a missing fsync) separately."
+  - "Send survivors to QA. After QA's fix, a second session re-plants only the survivors and confirms each is killed by exactly one new test."
+done_when: The report is written.
+must_not: [edit tests or product code in the repo]
+version: 2
+lineage: v1 (run-local mutation, split-cli-1; trial artifacts/trial/mutation.md) updated from proposal artifacts/role-proposal/mutation.md; v2 trial artifacts/trial/mutation.md (librarian-2, 2026-11-17)

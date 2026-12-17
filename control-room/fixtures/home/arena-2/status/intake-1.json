@@ -1,0 +1,18 @@
+{
+  "state": "running",
+  "started_at": 1794984634.980376,
+  "parent": "user",
+  "depth": 1,
+  "team": "run",
+  "role": "library/seed/intake.yaml",
+  "model": "claude-opus-5-5",
+  "image": "aule-session",
+  "budget_usd": 5.0,
+  "reason": "seed session started by the user",
+  "repo": null,
+  "repo_mode": null,
+  "ref": null,
+  "read_repos": null,
+  "claude_session": "b1d0af23-5a9f-40a9-a5a6-b62b3f5ba460",
+  "continues": null
+}

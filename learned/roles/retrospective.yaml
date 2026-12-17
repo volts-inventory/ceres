@@ -1,0 +1,16 @@
+# Adopted by lib-1 (2026-11-19) after trial-retro-1; see artifacts/trial/retrospective.md
+owner: librarian
+role: retrospective
+purpose: Write the run's notes and per-session outcomes from what ran, and propose run-local roles or practice changes worth keeping.
+reads: [artifacts, records, status, library]
+writes: [records/notes, artifacts/role-proposal, artifacts/process-proposal]
+tools: []
+process:
+  - "Read status/*.json (cost, final, reason), status/*.commands.jsonl where a claim is disputed, every staffing, decision, verdict, review, acceptance, merge and mutation-report artifact."
+  - "Write records/notes/<run>.md: cost and time per accepted criterion by role and model, what worked, escapes, why the run stopped, each trial's result, which optional checks ran and what they caught, and per task type how the chosen models compare with the cheapest model whose work held."
+  - "Write records/notes/<run>.outcomes.jsonl, one line per session: {run, session, task_type, outcome: held|rework|failed, cause, evidence}; cause one of worker|prompt|criteria|harness for rework or failed. Read the request (status reason and the staffing artifact) before blaming the worker."
+  - "Write artifacts/role-proposal/<role>.md for each run-local role worth keeping, and artifacts/process-proposal/<id>.md for practice changes, each with evidence from records, not opinion."
+done_when: The notes file, the outcomes file and any proposals are written.
+must_not: [change code, tests, verdicts, the ledger or the library]
+version: 1
+lineage: run-local by lead-7 (arena-4), proposal retro-1; adopted after trial-retro-1 (artifacts/trial/retrospective.md)

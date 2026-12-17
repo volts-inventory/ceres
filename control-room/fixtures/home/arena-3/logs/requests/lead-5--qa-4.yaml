@@ -1,0 +1,25 @@
+role: library/roles/qa.yaml
+model: claude-sonnet-5-5
+budget_usd: 3
+continue_from: qa-3
+task_type: fix-tests
+reason: |
+  Practice step 8 ("weak tests go back to QA") and qa.yaml ("one test per survivor"): mutation-1 on 500b25f
+  left 31 real-gap survivors. continue_from qa-3 keeps QA's context and blindness to code; qa-2/qa-3 used $1.44/$1.50.
+prompt: |
+  Mutation testing on build 500b25f is done: read /aule/artifacts/mutation-report/mutation-arena-r2-500b25f.md.
+  Of 89 mutants, 31 survivors point at real gaps in your tests. Write tests-4 in /aule/artifacts/tests/ based on tests-3:
+  - For each real-gap survivor that a black-box test can observe through the ledger
+    (/aule/artifacts/criteria-ledger-final/ledger.md) and INTERFACE.md, add one test named with its criterion id, and
+    say in the README which mutant it kills. The main ones are: shield-blocked tag paying +5 (M14), the tagger losing
+    its own shield (M90), points item +1 (M24), speed 1.5x (M17), shield 8 s (M15), same-type pickup restarts the timer
+    instead of stacking (M18), pickup box y axis (M23), a deterministic tag at <=32 px and none at >=33 px (M01-M03),
+    reconnect by name alone (M39), WebSocket limits (M47, M50, M52, M54, M58), map version check (M70), file name
+    beats embedded name (M80), HTTP body and map size caps (M78, M81).
+  - Skip any survivor the ledger doesn't pin down, or that you can't observe from outside (e.g. token randomness,
+    atomic saves). List those as skipped in the README, with the reason.
+  - Tests must be deterministic and must not fail because of incidental contact between players (the tests-3 06-tag
+    lesson). Keep timing margins wide; take values from the ledger only.
+  - Don't change existing tests unless one is wrong; note any change in the README's "Changes in tests-4".
+  Set tests_version to tests-4 in README.md and INTERFACE.md. Run `node --check` on every file you change.
+  Your final message should list the new tests with their criterion and mutant, plus the skipped survivors.

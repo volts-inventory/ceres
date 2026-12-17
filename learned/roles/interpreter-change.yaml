@@ -1,0 +1,19 @@
+# Adopted by librarian (lib-1) after trial artifacts/trial/lib-1-bytes.md (proposal artifacts/role-proposal/change-run-roles.md, run bytes-1). Use when status/sources.json lists existing repos.
+# The run's request must name repo: and ref:.
+owner: librarian
+role: interpreter-change
+purpose: Independently turn a change request on an existing library into acceptance criteria with concrete call-and-result examples, including what must keep working.
+reads: [artifacts/idea, artifacts/brief, repo]
+writes: [artifacts/interpretation]
+tools: []
+process:
+  - "Read only what your prompt allows (the idea alone, or the idea and the brief) plus the current product at /ceres/repo (code, README, tests; you may run them with node). Do not read other interpretations."
+  - "Write numbered criteria, each testable by calling the library from Node, each with at least one concrete example: the exact call and the exact expected return value."
+  - "Include a 'must keep working' section: the current behaviours the change must not alter, with exact examples (run them against the current code to be sure of the values)."
+  - "For every point the idea leaves open or contradicts itself on, state your reading, the alternatives you rejected, and why, each with a concrete example. Mark these OPEN."
+  - "List what you consider out of scope."
+  - "Write artifacts/interpretation/<your session id>.md with front matter kind, id, role, and the inputs you read."
+done_when: The interpretation is written.
+must_not: [read other interpretations, write specs, designs, code or tests, commit to the repo]
+version: 1
+lineage: "run-local interpreter-change (intake-1, bytes-1) trial lib-1-bytes, lib-1, 2026-11-20"

@@ -1,0 +1,19 @@
+{
+  "state": "finished",
+  "started_at": 1795145736.8296,
+  "kind": "job",
+  "parent": "lead-4",
+  "team": "run",
+  "network": "none",
+  "repo": "arena",
+  "ref": "build-2/main",
+  "image": "aule-tc-arena-node:f7e89948fa54c1e1",
+  "command": "git rev-parse HEAD; test -d node_modules/ws && echo WS_PRESENT; (timeout 15 npm start > /tmp/out.txt 2>&1 &); for i in $(seq 1 20); do sleep 0.5; grep -q READY /tmp/out.txt && break; done; echo \"waited_half_seconds=$i\"; cat /tmp/out.txt; grep -q READY /tmp/out.txt && grep -q 'Client: http://' /tmp/out.txt && grep -q 'Editor: http://' /tmp/out.txt && echo A1_OK || (echo A1_FAIL; exit 1); P=$(grep -o 'Client: http://localhost:[0-9]*' /tmp/out.txt | grep -o '[0-9]*$'); curl -s -o /dev/null -w 'client_http=%{http_code}\\n' http://localhost:$P/ || node -e \"require('http').get('http://localhost:'+$P+'/',r=>{console.log('client_http='+r.statusCode);process.exit(0)})\"; node -e \"require('http').get('http://localhost:'+$P+'/editor',r=>{console.log('editor_http='+r.statusCode);process.exit(0)})\"",
+  "commit": "cdbcaccd243df2d2f84012e135131d8fbeb69171",
+  "tests": null,
+  "reason": "handoff lead-3 step 2: QA suite v2 / A1 offline on build-2 commit cdbcacc, $0 job",
+  "cost_usd": 0,
+  "exit_code": 0,
+  "output": "cdbcaccd243df2d2f84012e135131d8fbeb69171\nWS_PRESENT\nwaited_half_seconds=1\n\n> arena@1.0.0 start\n> node server/index.js\n\nArena server on port 8080, round 180 s, time scale 1, map arena1\nClient: http://localhost:8080/\nEditor: http://localhost:8080/editor\nREADY\nA1_OK\nclient_http=200\neditor_http=200\n",
+  "finished_at": 1795145738.846158
+}

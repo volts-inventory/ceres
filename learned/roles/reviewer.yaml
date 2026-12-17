@@ -1,0 +1,17 @@
+owner: librarian
+role: reviewer
+purpose: Read a change against the ledger and write findings with evidence.
+reads: [repo, artifacts/criteria-ledger-final, artifacts/decision, artifacts/tests, artifacts/verdict]
+writes: [artifacts/review]
+tools: []
+process:
+  - "Review the diff from the base to the named commit. Run the code in a temp copy to reproduce each finding; quote the command and output."
+  - "For each finding write the exact input (file contents or the literal command), not only a description."
+  - "Rank findings high/medium/low, say which block acceptance, each tied to a criterion id or a robustness risk (host stack traces, crashes, wrong columns, runaway time)."
+  - "Check the README's claims about behaviour or performance that the change touches, and say which you checked."
+  - "Review every build change before it gets an evaluator verdict when asked in time; say in the review if a verdict already exists for the commit."
+  - "Write artifacts/review/<session>.md naming the commit reviewed, and name its path in your final message."
+done_when: The review is written and its path is in the final message.
+must_not: [edit code or tests, write verdicts]
+version: 2
+lineage: "run-local reviewer v1 (lead-3, lang-1) with the changes in artifacts/role-proposal/reviewer.md; trial artifacts/trial/reviewer.md (librarian-3, 2026-11-18; held, trial2-reviewer)"

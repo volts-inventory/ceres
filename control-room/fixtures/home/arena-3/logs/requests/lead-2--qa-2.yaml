@@ -1,0 +1,23 @@
+role: library/roles/qa.yaml
+model: claude-sonnet-5-5
+budget_usd: 3
+continue_from: qa-1
+task_type: fix-tests
+reason: |
+  Test faults go back to QA before builder rework (practice "run new tests before they are vendored").
+  continue_from qa-1 keeps its context of the ledger and tests (practice v3); sonnet same as qa-1, which used
+  $1.28 of $5; a fix of 2-3 tests needs less, so $3.
+prompt: |
+  The builder ran your tests-1 against the product. Three issues reported are faults in the tests, not the
+  product. Fix them in artifacts/tests/ (bump tests_version to tests-2 in README.md, and list what changed):
+  1. 04-movement.test.mjs: both [C15,C34] "speed 200 px/s ..." and [C34] "input flood from a second client"
+     write an 80x30 map. Ledger criterion 41 makes any map outside 10x10-64x64 invalid and the server must
+     exit on start with one. Use a valid size (<= 64x64).
+  2. [C15,C34]: the "left" check starts at x ~ 204 px but needs about 260 px of room, so it hits the left
+     edge on any width (observed: x 203.85 -> 12, then fail "left 134.04"). Position/reset the player so
+     each direction has enough room inside a <= 64-wide map (or measure over a shorter time).
+  3. 07-items.test.mjs [C22,C23]: flaky (~1 in 3). When the speed item is the last of the three kinds found,
+     the speed check runs before any speed-boosted movement has been recorded. Make the check wait for /
+     drive movement after the speed pickup before asserting.
+  Do not read product code. Re-check every other test for the same two faults (maps > 64, assumed room near
+  edges). Keep all other tests as they are.

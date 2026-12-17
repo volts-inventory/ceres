@@ -1,0 +1,17 @@
+{
+  "state": "finished",
+  "started_at": 1795031004.7107909,
+  "kind": "job",
+  "parent": "lead-7",
+  "team": "run",
+  "network": "none",
+  "repo": "arena",
+  "ref": "build-4/main",
+  "image": "aule-tc-browser:6f98f2e92222c79d",
+  "command": "git log --oneline -3; git diff --stat 1132ff8..HEAD; git diff --stat 500b25f..HEAD -- . ':(exclude)tests' ':(exclude)README.md'; for i in 1 2 3; do npm test > /tmp/t$i.log 2>&1 || echo RUN_FAILED; tail -12 /tmp/t$i.log; done; echo DONE",
+  "reason": "steward-3 step 2 / handoff lead-6 step 2: independent offline 3x npm test on the fix-up branch build-4/main (4418865) before the merge; also prints the diff since 1132ff8 and non-test diff since 500b25f to confirm no product change.",
+  "cost_usd": 0,
+  "exit_code": 0,
+  "output": "4418865 npm test: run test files one at a time\n1132ff8 Round 3: QA tests-4 copied unchanged; README tests version; diagnostic message in client-lag test\n500b25f Round 2: WS frame/fragment/ping flood limits, token takeover, same-tick lag compensation capped by server RTT, tests-2, browser smoke, favicon, editor overwrite pre-check\n package.json | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n package.json                      |   2 +-\n test/qa/06-tag.test.mjs           |  10 ++-\n test/qa/12-gap-tag-items.test.mjs | 148 ++++++++++++++++++++++++++++++++++++++\n test/qa/13-gap-reconnect.test.mjs |  53 ++++++++++++++\n test/qa/14-gap-wslimits.test.mjs  | 110 ++++++++++++++++++++++++++++\n test/qa/15-gap-maps.test.mjs      |  68 ++++++++++++++++++\n test/qa/INTERFACE.md              |   7 +-\n test/qa/README.md                 |  54 +++++++++++++-\n test/qa/lib.mjs                   | 117 ++++++++++++++++++++++++++++++\n test/unit/client-lag.test.mjs     |   2 +-\n 10 files changed, 565 insertions(+), 6 deletions(-)\n  duration_ms: 473.053188\n  type: 'test'\n  ...\n1..97\n# tests 97\n# suites 0\n# pass 96\n# fail 0\n# cancelled 0\n# skipped 1\n# todo 0\n# duration_ms 715562.093823\n  duration_ms: 488.043045\n  type: 'test'\n  ...\n1..97\n# tests 97\n# suites 0\n# pass 96\n# fail 0\n# cancelled 0\n# skipped 1\n# todo 0\n# duration_ms 705980.950413\n  duration_ms: 486.382097\n  type: 'test'\n  ...\n1..97\n# tests 97\n# suites 0\n# pass 96\n# fail 0\n# cancelled 0\n# skipped 1\n# todo 0\n# duration_ms 712270.8032\nDONE\n",
+  "finished_at": 1795033139.213567
+}

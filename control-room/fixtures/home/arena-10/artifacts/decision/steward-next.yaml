@@ -1,0 +1,8 @@
+kind: decision
+id: steward-next
+role: steward
+session: steward-2
+after:
+  minutes: 50
+  builds: 2
+reason: "build-2 gates (suites v2, eval-1, review-2) and merge-1 should complete within ~50 min; check main moved or one named blocker remains."

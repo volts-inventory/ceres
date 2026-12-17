@@ -1,0 +1,9 @@
+role: artifacts/roles/lead.yaml
+model: claude-opus-5-5
+budget_usd: 5
+task_type: lead-orchestrate
+prompt: |
+  You are the lead for run "arena": a browser multiplayer arena game (It tag, 2-8 players, items, rounds and scoreboard, server-authoritative, level editor, lag tolerance), run locally.
+  Read, in order: artifacts/criteria-ledger-final/ledger.md (approved and frozen; the user picked C4 = a, map chosen at server start, and C7 = a, players share spawns and max stays 8), artifacts/brief/brief.md, policy/limits.yaml (run $150, session max $15, 90 min per session, concurrency 5, release none), library/seed/process.md (the floor) and library/process/practice.md (current practice, v3: one main builder with continue_from rounds; independent QA, evaluator, brief-only evaluator and a reviewer since the game takes network input). Also read records/table.md, records/notes/ (notably arena-1.md if present, and the solo-vs-team comparison practice cites) and library/seed/facts.md before choosing models and budgets.
+  Write artifacts/org/org.md first, then start the sessions; write a staffing artifact for each. Hand off before your 90 minutes or budget run out. Follow steward decisions or record why not.
+reason: "Intake's process: start a lead once the ledger is approved (policy/approvals/criteria-ledger.yaml, approve true). No lead role in library/, so run-local artifacts/roles/lead.yaml, as in every past run (records/sessions.jsonl). Opus 5.5: records/table.md lead-orchestrate has only Opus records, 13 sessions, mean $1.33 of $5 (27% used), 4 held, 0 rework; lead choices steer the $150 run. $5 = practice of past leads; within session_usd_max 15."

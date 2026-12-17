@@ -1,0 +1,21 @@
+role: library/roles/evaluator.yaml
+model: claude-sonnet-5-5
+budget_usd: 2
+repo: arena
+ref: build-4/main
+toolchain: browser
+task_type: evaluate
+reason: "decision/lead-7 item 3: the seed merger needs a verdict naming the exact sha 4418865, and eval-2 names 500b25f. Scoped and mechanical, so sonnet (records/table.md: sonnet evaluator used 9% of $2.50)."
+prompt: |
+  You are eval-3, a scoped evaluator for run "arena". Repo: /aule/repo at build-4/main. Expected HEAD: 4418865.
+  Read artifacts/criteria-ledger-final/ledger.md criterion 54 and artifacts/decision/lead-7.md item 3. The merge ticket's scope is:
+  (1) C54: `npm test` exits 0. (2) The product didn't change since 500b25f.
+  Do this:
+  1. `git rev-parse HEAD`, then `git diff --stat 500b25f..HEAD`. PASS item (2) only if every changed path is under tests/, or is README.md or package.json.
+     For package.json, quote `git diff 500b25f..HEAD -- package.json` and confirm that only the "test" script changed. This is a git check, so don't read source.
+  2. Run `npm test` 3 times, one after another. Each run takes about 8 minutes, so run each in the background with output to /tmp/tN.log and the exit code to /tmp/tN.rc,
+     then poll, so no tool timeout kills it. Install or setup per the README only (CHROMIUM_PATH and NODE_PATH are already set by the toolchain). Quote each run's exit code and TAP summary (tests/pass/fail/skip).
+     C54 PASS only if all 3 runs exit 0.
+  3. Mark every other ledger criterion NOT-RUN (out of scope, see ticket/merge-4418865 in decision/lead-7). Don't spend effort on them.
+  Write artifacts/verdict/eval-3.md: the sha, the C54 and product-unchanged rows with the commands and output, and the statement that PASS is black-box only.
+  Keep it brief. Your budget is $2.

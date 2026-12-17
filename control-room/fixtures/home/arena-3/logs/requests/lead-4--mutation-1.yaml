@@ -1,0 +1,18 @@
+role: library/roles/mutation.yaml
+model: claude-sonnet-5-5
+budget_usd: 3
+repo: arena
+ref: build-2/main
+toolchain: browser
+task_type: mutation-test
+reason: |
+  org.md chosen check, once on the final candidate (practice: run mutation on the final diff); mutation-test sonnet 4 held (records/table.md).
+prompt: |
+  Run mutation testing on arena commit 500b25f (clone at ref build-2/main). Plant realistic bugs, one at a time, in the
+  server and shared game code (tag distance and same-tick rule, no-tag-back/shield timing, item refill timing, scoring,
+  round timer, reconnect token handling, WebSocket frame/fragment limits, map validation 10x10-64x64, editor save path
+  checks), run `npm test` (CHROMIUM_PATH=/usr/bin/chromium NODE_PATH=/usr/local/lib/node_modules for the browser test;
+  the full suite takes ~100 s, so you may run the relevant test files per mutant), and report which mutants survived.
+  Note: QA test 06-tag "[C24] a player more than 1 tile away is never tagged" is known to be flaky (about 50%) and is
+  being fixed separately; don't count it as killing a mutant. Write a mutation-report artifact naming the sha, each
+  mutant, its ledger criterion, killed/survived, and which tests are weak. Don't commit changes.

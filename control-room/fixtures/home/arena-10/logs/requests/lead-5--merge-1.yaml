@@ -1,0 +1,9 @@
+role: library/seed/merger.yaml
+model: claude-sonnet-5-5
+budget_usd: 1
+repo: arena
+ref: build-2/main
+toolchain: arena-node
+task_type: merge
+prompt: "Merge arena branch build-2/main at commit cdbcaccd243df2d2f84012e135131d8fbeb69171 into main (fast-forward). Read artifacts/verdict/eval-1.md (evaluator eval-1, not the builder; it rests rows on launcher jobs suite-fast-2, suite-slow-2, offline-a1-2: check /aule/status/<job>.json names that commit with exit_code 0), artifacts/review/review-2.md (no blocking finding) and artifacts/decision/merge-gate-1.md (lead's accepted risk for F6: the ledger's stated Chrome check passed; only the Firefox clause is NOT-RUN for lack of Firefox in the environment). Final ledger: artifacts/criteria-ledger-final/ledger.md. First confirm `git rev-parse build-2/main` (or HEAD) is cdbcacc. Write artifacts/merge/merge-1.md with the commit, the verdict relied on, the main sha after, and what you did; if you refuse, say exactly why."
+reason: "Handoff lead-4 step 2: eval-1 78/79 PASS + F6 NOT-RUN (accepted in decision merge-gate-1), review-2 no blocking. Seed merger; sonnet $1 for a mechanical gate (see staffing/merge-1.md)."

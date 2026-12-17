@@ -1,0 +1,6 @@
+job:
+  repo: arena
+  ref: build-2/main
+  command: "npm test; echo EXIT=$?"
+reason: |
+  Handoff lead-3 step 2: offline, no-toolchain npm test on build-2's final sha 500b25f (C54: offline, dependency-free; browser test should SKIP cleanly). Free.

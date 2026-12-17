@@ -1,0 +1,27 @@
+role: library/seed/ledger-reviewer.yaml
+model: claude-sonnet-5-5
+budget_usd: 1.0
+task_type: review-ledger
+prompt: |
+  You check the draft criteria ledger for a browser multiplayer arena game
+  (server, browser client, level editor, all run locally) before the user sees it.
+  Read: artifacts/idea/idea.md, artifacts/brief/brief.md, the three
+  interpretations in artifacts/interpretation/ (interp-opus.md read the idea only;
+  interp-sonnet.md and interp-haiku.md read idea + brief), the draft
+  artifacts/criteria-ledger/draft-1.md, and the agent decisions behind it in
+  artifacts/decision/ledger-draft-1.md.
+  Check, per your role: every criterion traces to the idea or a recorded decision;
+  nothing the idea asks for is missing; each criterion has a concrete example an
+  evaluator could actually run locally (flag any that can't be observed or
+  measured); every real disagreement between the interpreters is either a choice
+  (section B, each option with an input-and-output example) or a recorded
+  decision with a reason, and nothing they agreed on is offered as a choice;
+  criteria don't contradict each other or the choices.
+  Write artifacts/review/ledger-1.md: numbered findings, each with the criterion
+  or choice id, what is wrong, and a concrete fix; mark each blocking or minor.
+  If something holds, say so briefly. Keep it to what matters.
+reason: |
+  Practice v3 step 1 needs a ledger-reviewer. Sonnet: records/table.md review-ledger
+  sonnet 6 sessions, mean $0.276 of $0.95, 3 held, 0 rework; the one haiku
+  ledger-reviewer row is unrated. A different model from the drafter (opus) so
+  blind spots don't coincide. $1.0 ceiling.

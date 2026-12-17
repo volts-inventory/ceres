@@ -1,0 +1,21 @@
+role: library/seed/ledger-reviewer.yaml
+model: claude-sonnet-5-5
+budget_usd: 1.0
+task_type: review-ledger
+reason: "Seed ledger-reviewer per practice v13 step 1. Sonnet: records/table.md review-ledger sonnet 11 sessions, mean $0.27 of $0.95 budget, 6 held, 0 rework."
+prompt: |
+  Review the draft ledger artifacts/criteria-ledger/draft-1.md (intake-2) against artifacts/idea/idea.md,
+  artifacts/brief/brief.md, the three interpretations in artifacts/interpretation/ and the decision
+  artifacts/decision/ledger-draft-1.md. Write artifacts/review/ledger-1.md.
+  This is a multi-user network product serving HTTP and WebSocket, so as practice v10 and v13 say
+  (library/process/practice.md, sections "Abuse rows up front" and "HTTP rows and current dependencies"):
+  check that each of these categories has a row with a number: connections per address and in total;
+  how long a seat is held for a dropped or silent client (server-side ping); client-reported values the
+  server must not trust (ping, position, time); size and rate limits on every input including saved map
+  files; HTTP header and request timeouts (slow-loris); an HTTP open-connection cap per address with a
+  normal request still answering. Do NOT flag those rows as untraceable to the idea: they come from
+  practice. Check that no grace period or look-back rule (reconnect window, lag-compensation rewind,
+  respawn protection) is left unbounded. Also check the lag amount "playable" is measured at is stated.
+  Choice ids CH-1..CH-18 are frozen (a panel is voting on them now): phrase findings so they can be fixed
+  without renumbering or removing choices; if a choice is wrong, say what option text should change.
+  List each finding with the row id and a concrete fix, or say the draft holds.

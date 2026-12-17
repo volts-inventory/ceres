@@ -1,0 +1,18 @@
+role: library/roles/reviewer.yaml
+model: claude-opus-5-5
+budget_usd: 4
+repo: arena
+ref: build-1/main
+task_type: review-code
+reason: |
+  Chosen check (org.md): server parses untrusted network input with a hand-written WebSocket layer and saves
+  files by user-given names. review-code opus 11 held (records/table.md); practice: merge only on a review
+  without a blocking finding plus a verdict on the same sha.
+prompt: |
+  Review the arena product at commit 53ee4b7 (branch build-1/main, /aule/repo; the whole repo is the change,
+  base is the empty initial main) against artifacts/criteria-ledger-final/ledger.md. Focus on correctness and
+  safety: the hand-written WebSocket framing (fragmentation, oversize, masking, close, half-open sockets),
+  input validation and rate limits, path handling for map save/load, round/tag/grace state machines and timers,
+  reconnect tokens, client prediction vs server simulation consistency. Also judge whether the tests in
+  test/ actually check what they claim. Write artifacts/review/review-1.md: each finding with file:line,
+  a concrete failure scenario, severity (blocking / non-blocking), the sha reviewed.

@@ -1,0 +1,30 @@
+PASS I10 slow-loris headers closed 10-11 s; idle keep-alive closed ~5 s; GET / from another address still < 1 s
+PASS I2 client that stops answering is closed within 10-12 s of last pong and its seat freed; no-join socket closed ~10 s
+PASS E2 Shield: blocks next tag, icon gone, tagger cooldown starts, tagger count unchanged; lasts <=10 s
+PASS E2 Speed x1.5 for 5 s (hold Right 2 s -> ~15 tiles); E3 effect + seconds left in state
+PASS E4 two players reach one item together: exactly one gets it, all screens agree
+PASS E2 Shield expires after 10 s unused
+PASS E2 Freeze: others within 4 tiles cannot move 2 s; farther ones unaffected; E3 replaces effect
+PASS E1 items at round start on item tiles, one per tile, known types; respawn 15 s +-0.5 after pickup; items count
+PASS C2 map edge without border walls blocks (centre >= 0.4)
+PASS C2 wall stops at centre <= wall edge - 0.4; sliding along wall; map edge blocks
+PASS C3 players pass through each other, nobody pushed
+PASS H7 state updates >= 20/s (>=200 in 10 s)
+PASS C1 straight 5 tiles/s (2 s -> 10 +-0.5); diagonal normalised (~7.1 per axis in 2 s, not 14.1)
+PASS D1 range limit: 1.7 tiles not tagged, 1.3 tagged; miss still starts cooldown
+PASS D2 tagged: vanishes, back at a spawn after 2 s, 2 s protected; Space ends protection
+PASS D1 Space tags every opponent within 1.5; event <0.5 s; range limit; cooldown 1 s even after a miss
+PASS B5 countdown 5 s starts when 2nd player present (3 s clock after); next round auto-starts after the scoreboard
+PASS F1 round lasts --round-seconds; all clients show the same remaining time +-1 s (30 s later: 30 left)
+PASS F2 at 0:00 every client gets the identical scoreboard within 1 s of each other; movement stops
+PASS F3 scoreboard rows (rank,name,score,tags,tagged,items,left) for all 3; shown ~15 s
+PASS F4 scores reset in the next round
+PASS H1 bot-measured input->ack round trip at L ~ 300 ms (+ <=85 ms tick/broadcast); ~0 without lag
+PASS H5 F2 at L: tags/pickups identical on all 4 clients; scoreboards identical within 1.5 s of 0:00
+PASS H2 own avatar starts moving < 100 ms after key press at L (prediction)
+PASS H1 client-measured ping at L ~ 300 ms +-30
+PASS H3 60 s walk at L: own avatar never snapped back by more than 0.5 tile
+PASS H4 other players smooth: no frame jump >1 tile, within 1 tile of server position
+PASS H6 lag compensation: target 1.1 tiles away on tagger's screen, running at 5 tiles/s -> >= 18 of 20 tagged
+PASS H6 lag compensation: target standing 1.1 tiles away -> >= 18 of 20 tagged
+# slow: 0 failing, 205 s

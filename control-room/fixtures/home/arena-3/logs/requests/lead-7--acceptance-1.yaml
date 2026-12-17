@@ -1,0 +1,19 @@
+role: library/roles/acceptance.yaml
+model: claude-sonnet-5-5
+budget_usd: 2.5
+repo: arena
+ref: main
+toolchain: browser
+after_sessions: [merge-1]
+task_type: acceptance
+reason: "process step 7, steward-3 step 3, handoff lead-6 step 3: sonnet at $2.5 with the browser toolchain for the browser-only criteria."
+prompt: |
+  You are acceptance-1 for run "arena". First read artifacts/merge/merge-1.md. If main wasn't moved to 4418865, write artifacts/acceptance/acceptance-1.md saying so and stop.
+  Otherwise decide done from artifacts/criteria-ledger-final/ledger.md and the evidence: verdicts eval-1, eval-2 and eval-3, reviews review-1 and review-2,
+  artifacts/mutation-report, build-notes, ticket/merge-4418865.md and ticket/advisory-500b25f.md (advisory: say whether any item actually breaks a criterion).
+  Check every command a verdict claims against /aule/status/<session>.commands.jsonl. A claim with no record counts as not run.
+  eval-2 and review-2 are on 500b25f, and eval-3 shows that 4418865 has the same product code. Say what that does and doesn't prove.
+  eval-1 left these browser-only criteria UNTESTED: C3, C7a, C20, C37, C40, C44, C46, C47. Check them yourself on main where you can, using headless chromium
+  (CHROMIUM_PATH is set; see the README). Say which ones you ran and which ones stay unverified.
+  Apply library/process/practice.md "What blocks a merge" to every finding. Write artifacts/acceptance/acceptance-1.md with an accepted / not-accepted decision,
+  a row per criterion, and the checks you skipped. Your budget is $2.5, so prioritise the browser-only criteria and C54.

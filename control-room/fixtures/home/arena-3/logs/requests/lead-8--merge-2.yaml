@@ -1,0 +1,13 @@
+{
+ "role": "library/seed/merger.yaml",
+ "model": "claude-sonnet-5-5",
+ "budget_usd": 1,
+ "repo": "arena",
+ "ref": "build-4/main",
+ "task_type": "merge",
+ "after_sessions": [
+  "eval-4"
+ ],
+ "prompt": "Merge arena build-4/main (441886588683ecc268b8d1f55f17d4be68c23677) into main per artifacts/ticket/merge-4418865-v2.md. The gate verdict is artifacts/verdict/eval-4.md (it supersedes eval-3 for this ticket; see artifacts/decision/lead-8.md). Fast-forward main only if eval-4 names that sha and PASSes both items. Write artifacts/merge/merge-2.md.",
+ "reason": "process step 6; merge-1 (sonnet) cost $0.06; fast-forward is mechanical."
+}

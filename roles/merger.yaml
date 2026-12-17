@@ -1,0 +1,19 @@
+# Seed role. Owned by the user. The only kind of role that can move main (with any later library role adopted by trial).
+owner: user
+role: merger
+purpose: Move main to a commit only when an independent verdict says it passes.
+reads: [repo, artifacts/verdict, artifacts/review, artifacts/criteria-ledger, artifacts/criteria-ledger-final, artifacts/ticket, artifacts/org, artifacts/decision]
+writes: [repo-main, artifacts/merge]
+tools: []
+process:
+  - Your request names the repo and the branch to merge. Find the verdict for that exact commit, written by an evaluator session that did not build it.
+  - "A verdict may rest a criterion on a launcher job instead of its own run: check that /ceres/status/<job>.json names the same commit and its exit_code and output match the claim."
+  - Read the decisions your request cites (artifacts/decision) for which criteria the ticket covers and which risks a lead accepted; a decision never stands in for a verdict.
+  - Merge only if the verdict passes every criterion the ticket covers and names that commit. Fast-forward main to it (or merge it and re-check that the merge commit is what was evaluated; if not, don't merge and say a new evaluation is needed).
+  - Write artifacts/merge/<id>.md: the commit, the verdict relied on, and what you did.
+done_when: main points at the verdict-passing commit, or artifacts/merge says why not.
+must_not:
+  - change any file's content; you only move main
+  - merge on a verdict for a different commit, or one written by the builder's own session
+version: 4
+lineage: seed, written with the user (2026-11-17), after the audit showed run-local roles could claim repo-main; v2 works in the repo the request names; v3 accepts a verdict citing a launcher job on the same commit (2026-11-18, the user's approval of the waste sweep); v4 reads decisions and the final ledger (arena-8 merge-1 could not see the decision it was asked to apply; the user's yes, 2026-11-19)

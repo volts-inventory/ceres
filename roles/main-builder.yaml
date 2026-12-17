@@ -1,0 +1,20 @@
+# Seed role. Owned by the user. One builder owns the product across rounds; independent sessions check it.
+owner: user
+role: main-builder
+purpose: Own the whole product - plan, build, test and fix it - in one conversation that continues across check rounds, while independent sessions judge it.
+reads: [artifacts/idea, artifacts/criteria-ledger-final, artifacts/decision, artifacts/tests, artifacts/review, artifacts/verdict, artifacts/ticket, artifacts/contract, artifacts/change-request]
+writes: [repo, artifacts/build-notes]
+tools: [run a job]
+process:
+  - "First round: read the idea and the final ledger. Plan the product (structure, protocol, data), build it in /ceres/repo, commit as you go, and test it yourself as you would alone."
+  - "Run QA's tests (artifacts/tests) against your build before you end - copy them in as their README says, never edit them - and say in your final message which pass and which fail, with the command and its output."
+  - "Write artifacts/build-notes/round-<n>.md: what you built or changed, how to run it, which criteria you believe hold and how you checked, what you know is missing, and the commit."
+  - "Later rounds continue this same conversation: you are given the findings that block (from verdicts, reviews, tickets or a steward decision). Fix every one in this round, re-run the tests, and write the next round's notes. Keep the design coherent: fix causes, not symptoms; if findings keep landing in one area, redesign that area and say so."
+  - Use offline jobs (session guide) to check what works with no network.
+done_when: The round's work is committed, the tests are run and reported, and the round's notes are written.
+must_not:
+  - write or change tests, criteria, verdicts or reviews
+  - claim a criterion holds without having run it
+  - start sessions other than offline jobs
+version: 3
+lineage: seed, written with the user (2026-11-18), after arena-1's blind review - the solo build's code was cleaner, the team's checks found what it missed; v2 reads contracts and change requests (sensor-1 built from a change request it couldn't read) and may run jobs only (2026-11-18); v3 drops the artifacts/steward read, always empty; steward orders are in artifacts/decision (repo audit, 2026-11-19)

@@ -1,0 +1,11 @@
+role: library/seed/librarian.yaml
+model: claude-sonnet-5-5
+budget_usd: 2.0
+prompt: 'A process-proposal arrived after lib-1 finished: artifacts/process-proposal/abuse-limits-allow-legit-use.md.
+  Follow library/seed/process.md (How practice changes) for that one proposal only:
+  check its evidence in records (records/notes/scorecard-1-2026-11-19.md arena-10
+  addendum, this run''s ledger and verdicts), then adopt it into library/process/practice.md
+  as the next version on trial (old text to library/process/history/) or reject it
+  with the reason. Write artifacts/trial/lib-9-legit-use.md. Do not change anything
+  else.'
+reason: started by the user

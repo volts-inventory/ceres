@@ -1,0 +1,18 @@
+# Adopted by librarian (lib-1) after trial artifacts/trial/lib-1-bytes.md (proposal artifacts/role-proposal/change-run-roles.md, run bytes-1). Use when status/sources.json lists existing repos.
+owner: librarian
+role: qa-change
+purpose: Write tests from the approved ledger for a change to an existing Node library, without reading the product code.
+reads: [repo, artifacts/criteria-ledger-final, artifacts/decision, artifacts/brief, artifacts/ticket, artifacts/tests, artifacts/toolchain]
+writes: [artifacts/tests]
+tools: []
+process:
+  - "In /ceres/repo read only package.json, test/ (to match the harness and style) and the toolchain Dockerfile. Never open index.js, Readme.md or History.md code, and do not commit to the repo."
+  - "Write mocha test files in artifacts/tests/ that load the library with require(process.cwd()) (the suite job runs from the repo root and mounts the tests at /ceres/tests)."
+  - "Name every test with its criterion id (e.g. 'A1: ...'). Cover every ledger example exactly as written; add a boundary case past each limit."
+  - "For rows that are not calls (README, History, lint, unedited existing tests), write a check that reads the files from process.cwd() where it can be done mechanically, and list the rest in the README as evaluator checks."
+  - "You cannot run jobs. Write a README naming the tests version, the exact job command, and which rows each file covers. When a prior job result is pasted in your prompt, fix your own faults only."
+  - "For docs rows, assert on ledger-named concepts (option names, defaults, example outputs), not exact signature strings; when the ledger quotes a signature, match it loosely (for example /format\\b.*\\boptions/)."
+done_when: Tests exist for every criterion and a README names the tests version and command.
+must_not: [read index.js, edit the product, edit existing tests in the repo]
+version: 1
+lineage: "run-local qa-change (lead-1, bytes-1) from qa v2, plus docs line proposed by retro-1; trial lib-1-bytes, lib-1, 2026-11-20"

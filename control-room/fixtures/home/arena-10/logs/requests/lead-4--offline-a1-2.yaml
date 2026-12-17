@@ -1,0 +1,6 @@
+job:
+  repo: "arena"
+  ref: "build-2/main"
+  command: "git rev-parse HEAD; test -d node_modules/ws && echo WS_PRESENT; (timeout 15 npm start > /tmp/out.txt 2>&1 &); for i in $(seq 1 20); do sleep 0.5; grep -q READY /tmp/out.txt && break; done; echo \"waited_half_seconds=$i\"; cat /tmp/out.txt; grep -q READY /tmp/out.txt && grep -q 'Client: http://' /tmp/out.txt && grep -q 'Editor: http://' /tmp/out.txt && echo A1_OK || (echo A1_FAIL; exit 1); P=$(grep -o 'Client: http://localhost:[0-9]*' /tmp/out.txt | grep -o '[0-9]*$'); curl -s -o /dev/null -w 'client_http=%{http_code}\\n' http://localhost:$P/ || node -e \"require('http').get('http://localhost:'+$P+'/',r=>{console.log('client_http='+r.statusCode);process.exit(0)})\"; node -e \"require('http').get('http://localhost:'+$P+'/editor',r=>{console.log('editor_http='+r.statusCode);process.exit(0)})\""
+  toolchain: "arena-node"
+reason: "handoff lead-3 step 2: QA suite v2 / A1 offline on build-2 commit cdbcacc, $0 job"

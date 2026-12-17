@@ -1,0 +1,17 @@
+{
+  "state": "finished",
+  "started_at": 1795020596.478962,
+  "kind": "job",
+  "parent": "lead-2",
+  "team": "run",
+  "network": "none",
+  "repo": "arena",
+  "ref": "build-1/main",
+  "image": "aule-session",
+  "command": "node --version; ls; (npm test 2>&1 | tail -80); echo \"EXIT ${PIPESTATUS[0]}\"\n",
+  "reason": "Practice step 5 / \"run new tests before they are vendored\": confirm offline (no network, no install) that\nbuild-1/main runs npm test, and see which QA tests fail independently of the builder's own report.\n",
+  "cost_usd": 0,
+  "exit_code": 2,
+  "output": "v22.23.5\nREADME.md\nmaps\npackage.json\npublic\nserver\nshared\ntest\ntools\n  ---\n  duration_ms: 11545.192987\n  type: 'test'\n  ...\n# 47e attempts 10, hits 10: hit(min screen d 35) hit(min screen d 42) hit(min screen d 28) hit(min screen d 40) hit(min screen d 33) hit(min screen d 44) hit(min screen d 32) hit(min screen d 43) hit(min screen d 33) hit(min screen d 43)\n# Subtest: 47e: visible touches on It's screen become tags (>= 9/10) at 100 ms RTT\nok 57 - 47e: visible touches on It's screen become tags (>= 9/10) at 100 ms RTT\n  ---\n  duration_ms: 93802.451707\n  type: 'test'\n  ...\n# Subtest: clampDir: length <= 1, non-finite -> 0\nok 58 - clampDir: length <= 1, non-finite -> 0\n  ---\n  duration_ms: 0.746456\n  type: 'test'\n  ...\n# Subtest: step: flush against walls, slides, edges\nok 59 - step: flush against walls, slides, edges\n  ---\n  duration_ms: 0.840165\n  type: 'test'\n  ...\n# Subtest: validateMap reasons\nok 60 - validateMap reasons\n  ---\n  duration_ms: 0.707832\n  type: 'test'\n  ...\n# Subtest: game: countdown, round, tag, cooldown, scoring, scoreboard ranks\nok 61 - game: countdown, round, tag, cooldown, scoring, scoreboard ranks\n  ---\n  duration_ms: 3.268325\n  type: 'test'\n  ...\n# Subtest: game: shield blocks a tag, then 2 s protection; disconnected players are untaggable\nok 62 - game: shield blocks a tag, then 2 s protection; disconnected players are untaggable\n  ---\n  duration_ms: 0.866248\n  type: 'test'\n  ...\n# Subtest: game: lag-compensated tag uses the view tick only within 300 ms\nok 63 - game: lag-compensated tag uses the view tick only within 300 ms\n  ---\n  duration_ms: 1.02083\n  type: 'test'\n  ...\n# Subtest: game: grace, removal, departed on scoreboard, 9th refused, spawn sharing\nok 64 - game: grace, removal, departed on scoreboard, 9th refused, spawn sharing\n  ---\n  duration_ms: 14.063129\n  type: 'test'\n  ...\n# Subtest: server: 1 MB frame closes only that socket; non-JSON ignored; /health stays up\nok 65 - server: 1 MB frame closes only that socket; non-JSON ignored; /health stays up\n  ---\n  duration_ms: 137.890925\n  type: 'test'\n  ...\n# Subtest: static files: no traversal, no package.json\nok 66 - static files: no traversal, no package.json\n  ---\n  duration_ms: 118.161602\n  type: 'test'\n  ...\n# Subtest: editor: drag paints a stroke, undo/redo, save/overwrite/refuse, list and reopen\nok 67 - editor: drag paints a stroke, undo/redo, save/overwrite/refuse, list and reopen\n  ---\n  duration_ms: 782.113207\n  type: 'test'\n  ...\n1..67\n# tests 67\n# suites 0\n# pass 63\n# fail 3\n# cancelled 0\n# skipped 1\n# todo 0\n# duration_ms 111776.294032\nsh: 1: Bad substitution\n",
+  "finished_at": 1795020709.865199
+}

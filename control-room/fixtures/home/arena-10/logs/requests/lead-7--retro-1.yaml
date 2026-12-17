@@ -1,0 +1,15 @@
+role: library/roles/retrospective.yaml
+model: claude-sonnet-5-5
+budget_usd: 3
+task_type: retrospective
+after_sessions: [accept-1]
+reason: "Floor step 14. Sonnet: records/table.md retrospective sonnet mean $0.42 (20%). See artifacts/staffing/retro-1.md."
+prompt: |
+  You are retro-1, the retrospective for this arena run. Name the run with the next unused arena-N in
+  /aule/records/notes/ (arena-9 is the latest existing; use arena-10 unless taken). Follow your role: write
+  records/notes/<run>.md and records/notes/<run>.outcomes.jsonl (one line per session in /aule/status/*.json,
+  jobs excluded), and role-proposal / process-proposal artifacts with evidence from records.
+  Inputs: artifacts/org/org-1.md, all staffing, decision (incl. steward-*.md, merge-gate-1/2), verdict, review, merge,
+  acceptance/accept-1.md, mutation-report (if present), handoff and ticket artifacts. Release: none (policy).
+  Note for the record: merge-1 was refused on F6 NOT-RUN and fixed by eval-2 continue_from eval-1 (cheap); mutation-1
+  was not on the critical path to acceptance.

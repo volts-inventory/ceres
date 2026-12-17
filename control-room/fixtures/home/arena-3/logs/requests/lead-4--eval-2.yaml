@@ -1,0 +1,24 @@
+role: library/roles/evaluator.yaml
+model: claude-sonnet-5-5
+budget_usd: 6
+continue_from: eval-1
+repo: arena
+ref: build-2/main
+toolchain: browser
+task_type: evaluate-full
+reason: |
+  Handoff lead-3 step 3: verdict on the final candidate sha (practice: rest a criterion on a re-run on that sha). continue_from eval-1 ($0.94 used) keeps its context; browser toolchain (job-browser-1 verified) so browser-only criteria can be tested instead of left UNTESTED (steward-1 step 5).
+prompt: |
+  There is a new candidate: arena commit 500b25f (your clone is at ref build-2/main). Re-evaluate it against
+  /aule/artifacts/criteria-ledger-final/ledger.md and write a new verdict artifact (id eval-2) for this sha.
+  This session has headless Chromium: CHROMIUM_PATH=/usr/bin/chromium, playwright-core under NODE_PATH=/usr/local/lib/node_modules
+  (load with createRequire; launch with executablePath and --no-sandbox). Use it to drive the real pages.
+  Re-check on this sha: C54 (npm test offline, exit code; run it at least twice and report each result), C35 (flood the
+  WebSocket: many tiny/empty continuation frames, ping floods without reading pongs; does the server stay up and do others
+  keep playing?), C24, C49 (reconnect with a token while the old socket is still open, and the reconnect UI), C22, C52.
+  Browser checks (in real pages, with two or more tabs/contexts): 3 (no console errors anywhere, including the editor),
+  5, 7a (F3 overlay and ?debug=1), 8/9/13/14 page text, 20, 37, 38 (editor UI incl. overwrite), 40, 44, 46, and
+  47a-e through the lag proxy at 100 ms RTT (npm run lag-proxy -- --listen 8081 --target 8080 --rtt 100 --jitter 20).
+  Probe failure windows: reconnect during countdown and during the last second of a round; tag at exactly 32 px and 33 px;
+  item pickup at the refill tick; two tabs saving the same map name.
+  For every criterion say PASS / FAIL / UNTESTED with the evidence; UNTESTED with the reason rather than PASS on inference.

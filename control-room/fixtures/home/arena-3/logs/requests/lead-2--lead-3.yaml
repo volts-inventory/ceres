@@ -1,0 +1,16 @@
+role: artifacts/roles/lead.yaml
+model: claude-opus-5-5
+budget_usd: 5
+handoff: true
+after_sessions: [job-test-1, qa-2, eval-1, review-1, brief-1]
+task_type: lead-orchestrate
+reason: |
+  Lead continuation (practice: don't wait in a session). opus, $5: lead-orchestrate opus $1.33 mean
+  (records/table.md); org.md lead continuations $5 each.
+prompt: |
+  You are the lead for run "arena", continuing from lead-2. Read artifacts/handoff/lead-2.md and
+  artifacts/org/org.md first, then any artifacts/decision/steward-*.md and artifacts/decision/lead-2.md, then
+  do the "Next" steps there. Follow artifacts/roles/lead.yaml, library/seed/process.md and
+  library/process/practice.md. Write a staffing artifact per session you start, check every status file after
+  writing a request, and hand off (handoff: true, after_sessions on the work you wait for, with a handoff
+  artifact) rather than waiting in your session.

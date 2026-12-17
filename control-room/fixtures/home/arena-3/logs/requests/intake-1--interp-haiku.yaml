@@ -1,0 +1,29 @@
+role: library/roles/interpreter.yaml
+model: claude-haiku-5-5
+budget_usd: 0.3
+task_type: interpret-idea
+prompt: |
+  You are one of three independent interpreters for a new product. Read ONLY:
+  artifacts/idea/idea.md and artifacts/brief/brief.md.
+  Do not read anything else under artifacts/ (in particular no other
+  interpretation). Turn it into numbered acceptance criteria for a browser
+  multiplayer arena game with a game server, a browser client and a level
+  editor, all run on the user's own computer. Each criterion must be testable
+  by someone running the product locally (browser pages, HTTP/WebSocket
+  messages, command lines), with at least one concrete example: starting
+  state, action, expected visible result (numbers where possible, e.g. player
+  counts, round seconds, lag ms, tick rates).
+  Cover at least: starting the server and client locally; joining (2-8 players,
+  what happens with a 9th or with 1); movement on a top-down map and walls;
+  item pickup and what items do; tagging rules and scoring; round length and
+  the end-of-round scoreboard; server authority (a client cannot set its own
+  position/score); the level editor (drawing, saving, file format/location,
+  the server loading a saved map, invalid maps); playability under added
+  network lag (say how many ms and what "playable" means observably);
+  disconnects and reconnects.
+  For each point the idea leaves open, give your reading, the rejected
+  alternatives and why, marked OPEN. List out-of-scope items.
+  Write artifacts/interpretation/interp-haiku.md with front matter kind, id, role and
+  the inputs you read. Keep it to criteria and choices: no design or code.
+reason: |
+  Practice v3 step 1: third independent reading on a third model. records/table.md interpret-idea haiku mean $0.008, 3 held; $0.3 ceiling.

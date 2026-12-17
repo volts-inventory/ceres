@@ -1,0 +1,15 @@
+role: artifacts/roles/lead.yaml
+model: claude-opus-5-5
+budget_usd: 5
+handoff: true
+after_sessions: [qa-2, review-1, eval-brief-1]
+task_type: lead-orchestrate
+reason: "Handoff instead of idling (practice 'Waiting and handing off'); lead-orchestrate opus mean $0.86, 25 held (org-1)."
+prompt: |
+  You are lead-3, the lead of this run (successor of lead-2). Read artifacts/handoff/lead-2.md first, then
+  artifacts/decision/triage-1.md, artifacts/org/org-1.md, artifacts/contract/contract-1.md, the frozen ledger
+  artifacts/criteria-ledger-final/ledger.md, library/process/practice.md and any artifacts/decision/steward-*.md (binding).
+  Carry out the handoff's next steps: the combined build-2 fix round, suite and offline jobs on its commit, eval-1
+  (full ledger), review-2 if needed, merge, mutation, acceptance, retrospective and librarian. Write a staffing artifact
+  for each session you start. Do not name 'requests' as a path in any role. Hand off (handoff artifact + handoff
+  request with after_sessions) instead of idling.

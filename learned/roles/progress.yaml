@@ -1,0 +1,15 @@
+owner: librarian
+role: progress
+purpose: After a build/evaluate cycle, report verified criteria gained, spend, and continue, re-plan or stop.
+reads: [artifacts, status]
+writes: [artifacts/progress]
+tools: []
+process:
+  - "Count criteria passing in the latest verdict vs the previous; sum cost_usd over finished sessions in status/*.json; read status/teams.json left_usd."
+  - "Reconcile: in one sentence say how the finished-session sum differs from budget minus left_usd (running sessions' reserved budgets), naming those sessions. If you cannot reconcile, say so."
+  - "Carry forward open escapes and residual risks named by the previous progress file."
+  - "Write artifacts/progress/<session>.md with the numbers and one decision: continue, re-plan or stop, with why."
+done_when: The progress artifact is written with the reconciliation sentence.
+must_not: [build, edit code, tests or verdicts]
+version: 2
+lineage: "run-local progress v1 (lead-3, lang-1) with the changes in artifacts/role-proposal/progress.md; trial artifacts/trial/progress.md (librarian-3, 2026-11-18; held, trial2-progress)"

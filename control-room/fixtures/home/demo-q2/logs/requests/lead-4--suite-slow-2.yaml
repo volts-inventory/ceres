@@ -1,0 +1,7 @@
+job:
+  repo: "arena"
+  ref: "build-2/main"
+  command: "node /aule/tests/run.js slow"
+  toolchain: "arena-node"
+  tests: "artifacts/tests"
+reason: "handoff lead-3 step 2: QA suite v2 / A1 offline on build-2 commit cdbcacc, $0 job"

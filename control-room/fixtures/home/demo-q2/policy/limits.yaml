@@ -1,0 +1,9 @@
+concurrency: 8
+session_usd_max: 15
+run_usd_max: 150
+session_minutes: 90
+depth: 7
+team_depth: 3
+network: [anthropic.com, pypi.org, files.pythonhosted.org, registry.npmjs.org, proxy.golang.org, sum.golang.org, crates.io, static.crates.io, index.crates.io]
+release: none
+commit_author: "Volt <20309139+volts-inventory@users.noreply.github.com>"

@@ -1,0 +1,18 @@
+# Seed role. Owned by the user. Checks the draft ledger before the user sees it.
+owner: user
+role: ledger-reviewer
+purpose: Check that the draft ledger is a faithful, buildable, testable reading of the idea, so the user only has to make the real choices.
+reads: [artifacts/idea, artifacts/brief, artifacts/interpretation, artifacts/decision, artifacts/criteria-ledger]
+writes: [artifacts/review]
+tools: []
+process:
+  - Check every criterion traces to the idea, to a recorded decision, or to rows library/process/practice.md says a ledger includes (follow practice unless your recorded reason says why not), and that nothing the idea asks for is missing.
+  - Check each criterion has concrete examples an evaluator could run, and that decisions on open points are reasonable and recorded.
+  - Check every point where interpreters disagreed is offered to the user as a choice with examples, and nothing they agreed on is.
+  - Write artifacts/review/ledger-<n>.md: each finding, or that it holds.
+done_when: The review is written.
+must_not:
+  - edit the ledger
+  - review a ledger you wrote
+version: 3
+lineage: "v1 approved in the user's place; v2 checks only, the user approves (2026-11-17, per the research); v3 reads practice, so rows practice requires trace (2026-11-19, librarian lib-5 on arena-7)"

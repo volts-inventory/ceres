@@ -1,0 +1,23 @@
+role: library/roles/reviewer.yaml
+model: claude-opus-5-5
+budget_usd: 5
+repo: arena
+ref: build-1/main
+toolchain: arena-node
+task_type: review-change
+reason: "org-1: untrusted WebSocket/HTTP/file input with 14 abuse rows; arena-9 review-1 on opus found the blocking finding; reviewer opus $5 per org-1 table."
+prompt: |
+  You are the code reviewer for the arena multiplayer game (Node server, browser client, map editor) in repo arena,
+  branch build-1/main, commit e810ce9e6470a9fd5868d7a2fb471631911998f4. First copy /aule/repo to /tmp/arena and
+  work there (the mount may be read-only). The product requirements are the frozen ledger
+  artifacts/criteria-ledger-final/ledger.md; the lead's contract readings are in artifacts/decision/contract-1.md.
+  The black-box test suite is in artifacts/tests (README explains how to run it: from the clone root,
+  `node /aule/tests/run.js fast|slow`; NODE_PATH and CHROMIUM_PATH are set by the toolchain).
+  Review the whole product for correctness and security defects that the ledger rows forbid, with priority on
+  sections I (abuse limits: connection caps, message sizes and rates, fragments, HTTP header/slow-loris timeouts,
+  map-file path/name handling, save limits), H (lag, prediction, rewind bounds) and anything a hostile client can
+  reach. Check the installed `ws` version in node_modules against what the code relies on.
+  Write artifacts/review/review-1.md (kind review, id review-1, your role, the commit sha). For each finding give:
+  ledger row, file:line, a concrete failure scenario, and BLOCKING (a ledger row fails or a hostile client can break
+  the server for others) or NON-BLOCKING. Reproduce blocking findings by running the product where you can, and say
+  which you reproduced. Do not change the product. Keep to about 60 minutes.

@@ -1,0 +1,52 @@
+role: library/seed/main-builder.yaml
+model: claude-opus-5-5
+budget_usd: 10
+continue_from: build-1
+repo: arena
+ref: build-1/main
+toolchain: browser
+task_type: fix-product
+reason: "Fix round per org.md (main-builder opus, continue_from keeps build-1's context; build-1 used $6.52). Two blocking findings (review-1 F1 crash under C35, F2 npm test red under C54 = eval-1 C54 FAIL) plus cheap non-blocking fixes batched into the one round (practice: every finding at once). Browser toolchain (job-browser-1 verified offline) so the builder can smoke the UI headless, steward-1 step 5."
+prompt: |
+  Round 2 for arena. Start with `git checkout -B main` (your clone is at build-1/main 53ee4b7). Commit on main.
+  Do all of the following, then run `npm test` (must exit 0) and update artifacts/build-notes (round-2.md: sha, what changed, test output summary).
+
+  BLOCKING
+  1. (C35, server crash) A client that sends a text frame with FIN=0 and then streams zero-length non-final continuation
+     frames makes server/ws.js push into this.frag.parts forever (only frag.size is capped, and the per-connection rate
+     limit in index.js counts complete messages only). ~30M 6-byte frames -> heap OOM, the whole server dies. Ping frames
+     are also answered without limit (pong writes can grow writableLength without bound if the client never reads).
+     Fix: cap fragment count per message, count every data/control frame in the rate limit, fail the connection when
+     exceeded, and stop answering pings when the socket's write buffer is large. Add a test reproducing the flood
+     (raw net socket, masked frames) asserting /health stays up and only that socket is closed.
+  2. (C54) `npm test` exits 1: test/qa/ holds the old tests-1 files and lacks 11-load.test.mjs. QA's tests-2 are in
+     /aule/artifacts/tests/ (if you cannot read that path, say so in build notes). Copy every *.mjs there into
+     test/qa/ UNCHANGED (`mkdir -p test/qa && cp /aule/artifacts/tests/*.mjs test/qa/`) and also INTERFACE.md/README.md
+     if you keep them. Do not edit QA tests; if one still fails and you believe the test is wrong, write why in build notes.
+
+  NON-BLOCKING (fix in this same round)
+  3. (C49/C9) In game.js join, a valid token only matches players with !connected. If the owner's old socket still looks
+     open (half-open link, up to 10 s until liveness check), a reconnect with the token creates `Ann (2)` with score 0,
+     and a lone player gets a round against her own ghost. Fix: a valid token for a connected player takes the player
+     over: close the old conn, bind the new one, reply resumed:true. Add a test.
+  4. (C24 vs C47e) Lag compensation (game.js ~110-112 and ~226-233) takes the min of current distance and
+     (target's past position vs It's CURRENT position), with view lag up to 9 ticks trusted from the client, and the stock
+     client sends view = floor(renderTick()) so it is active even on localhost: It tags at 45 px server distance on
+     localhost and up to ~92 px with a forged view. Lead decision: C24 "server's positions put It's centre within 32 px"
+     is read as: both It's and the target's server-recorded positions AT THE SAME tick (now, or the view tick) are within
+     32 px. Compare past-vs-past at the view tick, and cap the accepted view lag at the server-measured RTT/2 (+1 tick),
+     never more than 9 ticks. Keep C47e (>= 9/10 visible touches tag at 100 ms RTT) passing.
+  5. test/unit/client-tag-lag.test.mjs:41 counts every tag as a hit; count an attempt only when It's screen showed the
+     avatars within 32 px (minD <= 32) and assert >= 9/10 of those tag; report tags with minD > 32 separately.
+  6. test/unit/core.test.mjs:60 asserts a tautology (score == score); assert the +5 tag bonus as a before/after delta.
+  7. README §Tests claims test/qa is "copied unchanged from QA": make it true (item 2) and fix the run-time figure (~100 s).
+  8. Evaluator saw once, on a 2-player ring map, an item spot at (304,144) still empty ~49 s after a pickup in the same
+     round (a clean retest refilled at 15 s). Look at the respawn code for a path that skips the refill (e.g. a timer
+     reset by round/phase change, a ghost or second pickup, two spots sharing a timer); fix if found, say so either way.
+  9. Real-browser smoke (new: this session has headless Chromium at $CHROMIUM_PATH and playwright-core via NODE_PATH, no
+     network). Write a test or script (tools/ or test/browser/, skipped cleanly by `npm test` if playwright-core is absent so
+     npm test stays dependency-free) that opens / and /editor, joins two pages, and checks: no console errors, canvas
+     renders non-blank, HUD text (`1/8`/`2/8`, waiting message), the F3 and ?debug=1 overlay with window.__arenaDebug,
+     editor mouse drag paints tiles, undo/redo, save shows `Saved <name>`, and an Overwrite? prompt. Fix any UI bug it finds.
+     Run with: NODE_PATH as set; launch with executablePath: process.env.CHROMIUM_PATH, args ['--no-sandbox'].
+  Report the final sha in your last message.

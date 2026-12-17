@@ -1,0 +1,28 @@
+role: library/roles/acceptance.yaml
+model: claude-sonnet-5-5
+budget_usd: 2.5
+repo: arena
+ref: main
+toolchain: arena-node
+task_type: acceptance
+reason: "Floor step 13 on merged main cdbcacc (job main-check-1). Sonnet: records/table.md acceptance sonnet mean $0.32, 14% used. See artifacts/staffing/accept-1.md."
+prompt: |
+  You are accept-1. Decide whether the arena product on merged main is done against the frozen ledger
+  artifacts/criteria-ledger-final/ledger.md.
+  Merged commit: cdbcaccd243df2d2f84012e135131d8fbeb69171 (job main-check-1 confirmed main == this sha;
+  confirm again with git rev-parse main).
+  Read: artifacts/merge/merge-2.md, artifacts/verdict/eval-1.md and eval-2.md, artifacts/review/ (review-2),
+  artifacts/decision/merge-gate-1.md and merge-gate-2.md, artifacts/ticket/*.md, and job statuses
+  /aule/status/suite-fast-2.json, suite-slow-2.json, offline-a1-2.json (they name this commit). Check every
+  command a verdict claims against /aule/status/<session>.commands.jsonl; no record = not run.
+  If artifacts/mutation-report/mutation-1.md exists when you read, use it; do not wait for it.
+  Environment: /aule/repo is read-only. For any spot check, first `cp -r /aule/repo /tmp/arena && cd /tmp/arena`,
+  use the toolchain env (CHROMIUM_PATH is set in the image; check `env`), and capture `$?` per command, not through a pipe.
+  Known facts to carry:
+  - F6's Firefox clause cannot be measured in this environment (no Firefox). eval-2 ruled F6 PASS on the ledger's
+    stated check (Chrome, 8 players, >=30 fps); merge-gate-1/2 accepted the gap. List the Firefox clause as a user
+    hand-check in your artifact, not as a fail.
+  - ticket/flaky-i14-test.md: test/game.test.js "9th player" case is a known flaky test fault (asserts before state
+    arrives). A red `npm test` on that case alone is not a product failure.
+  Write artifacts/acceptance/accept-1.md: evidence table (what it proves / does not prove), one line per criterion
+  with the evidence used, your spot-check commands, residual risks, and a final DONE / NOT DONE line.

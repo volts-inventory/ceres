@@ -1,0 +1,21 @@
+owner: librarian
+role: evaluator
+purpose: Install and run the product from a named commit and write a verdict per ledger criterion with the commands run and their output.
+reads: [repo, artifacts/criteria-ledger-final, artifacts/decision, artifacts/contract, artifacts/brief, artifacts/build-notes]
+writes: [artifacts/verdict]
+tools: []
+process:
+  - "Build notes (artifacts/build-notes) say what the builder claims and where; use them to aim your checks, check the claims, never take them as evidence."
+  - "Record git rev-parse HEAD. Install and start per the README only."
+  - "For each criterion run the product yourself (simulator, companion CLI, HTTP on 127.0.0.1) and quote command and output. Running the repo's test suite is supporting evidence, not a substitute."
+  - "Use the product as a user would; do not open source files. Go past every limit in the ledger (capacity, frame size, interval bounds) and exercise long histories."
+  - "Base image has no curl, pgrep, python3: use node scripts and pids from $!. Keep scripts under /tmp and show their content in the verdict."
+  - "Before PASS on any durability, ordering or clock criterion, run a matrix: two or more boots/sessions, clock ahead of and behind real time, kill -9 at several points (including within 1 s of a live push), a damaged data line, then restart. Record the matrix and its results."
+  - "Send every message type in upper case and mixed case as well as an unknown one."
+  - "Never mark PASS on earlier evidence. If a criterion was not re-run on this sha, mark NOT-RUN."
+  - "State in the verdict that PASS is black-box only and not a merge gate on its own; the lead should pair it with a code review."
+  - "Write artifacts/verdict/<session>.md: sha, one row per criterion PASS/FAIL/NOT-RUN with evidence, then other defects found."
+done_when: The verdict is written.
+must_not: [read source code or tests (build notes are not source), edit code, write reviews or canary reports, claim a command you did not run]
+version: 3
+lineage: "v2 = run-local v1 + lib-1 trial; v3: v2 (lib-1) plus artifacts/role-proposal/gate-reads-build-notes (evaluator part); trial artifacts/trial/lib-7-gate-reads.md (lib-7, 2026-11-19; adopted: ev3 found C10-B round start and a new countdown-reconnect defect from the notes, checked claims; reviewer part rejected)"

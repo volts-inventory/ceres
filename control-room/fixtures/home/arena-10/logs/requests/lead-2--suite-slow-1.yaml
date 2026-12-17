@@ -1,0 +1,7 @@
+job:
+  repo: arena
+  ref: build-1/main
+  command: "node /aule/tests/run.js slow"
+  toolchain: arena-node
+  tests: artifacts/tests
+reason: "org-1 step 2 / v11: one slow suite run on build-1 commit e810ce9, $0 job"
