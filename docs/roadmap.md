@@ -201,9 +201,27 @@ What changes:
   the user's own network only (LAN and Tailscale, like the control room), and the question shows in the control room
   with a link. No phone alerts (the user's choice, 2026-12-15). The launcher change needs the user's OK when built.
 
+Automate as much of the user as possible (the user's ask, 2026-12-17). What stays theirs: the idea, a glance at the
+vision, and one "does this feel right?" check. Everything else:
+1. **Routine answers.** A delegation setting in the user's limits, e.g. "approve with the panel majority unless a
+   choice is split on product feel"; the launcher answers by it and asks the user only otherwise. (Launcher change.)
+2. **Budget top-ups.** A reserve the user sets, e.g. "up to $10 more per run"; raises within it need no ask.
+   (Launcher change; a user limit, not a default.)
+3. **The outside review.** An independent reviewer every run ends with, told nothing of the run's own verdicts.
+   (New seed role.)
+4. **Restarts.** The launcher requeues a lead that ends with budget left and the work unfinished. (Launcher change.)
+5. **Housekeeping.** At run end the launcher records the run, places the finished app in `<data>/apps/`, and refreshes
+   `learned/`. (Launcher change.)
+6. **Pre-screened builds.** Agent playtesters and testers try a build before the user gets a "try it now" link.
+7. **Pre-screened vision.** Agents critique the mockup or samples against the idea before the user sees it.
+
+Items 6 and 7 are the agents' call: the idea asks for them. Items 1, 2, 4 and 5 and the seed role in item 3 each need
+the user's OK when built, with tests.
+
 Proven by: the same ideas (at least a web app and one other kind) built twice, once by Ceres and once by the user
 with Claude Code for a fixed time (e.g. two hours). The same outside reviewer, told nothing of which is which,
-judges both against the M10 bar. Recorded for each: the review result, the cost, and the user's own minutes. Ceres
+judges both against the M10 bar. Recorded for each: the review result, the cost, and the user's own minutes, which
+the automation above should keep to minutes per project. Ceres
 passes if it matches or beats the review result with a fraction of the user's time. If it doesn't, the records say
 where it falls short.
 
