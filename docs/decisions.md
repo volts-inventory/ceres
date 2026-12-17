@@ -623,3 +623,6 @@ until a fresh launcher (`launcher.py request` on the run) picks it up. Left alon
   files, authored with the GitHub noreply address. Commits here use that address from now on.
 - **2026-12-17: `ceres-archive` deleted from GitHub (the user).** The old history now exists only in the owner's local
   clone (`archive-main`); its pull requests are gone.
+- **2026-12-17: M11 is "more useful than Claude Code alone" (the user's OK).** Vision approval before the build and
+  "try it now" links mid-run, proven against the user building the same idea with Claude Code (`docs/roadmap.md`).
+  Not started; the project is paused.

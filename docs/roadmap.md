@@ -180,12 +180,32 @@ Status (2026-12-09, $218.97 spent: $200 plus game-5's $25 the user added): two o
   repeat one idea. game-5 added a blind playtest gate that caught this, but its new levels and dailies failed it too.
 - Closed by the user (2026-12-11): the products were tests of Ceres, not wanted for themselves, so no game-6.
   Finding: Ceres reaches enterprise-grade engineering and can now judge creative quality (a blind playtest gate),
-  but can't yet produce good creative design. The apps stay in `data/apps/` to try. Open launcher flaws: the steward's reservation can starve the lead, limits aren't
-  reread mid-run, and two simultaneous starts race in the home seed sync.
+  but can't yet produce good creative design. The apps stay in `data/apps/` to try. The launcher flaws it exposed were fixed on
+  2026-12-11 (`docs/decisions.md`).
 
 
 Proven by: several different products (e.g. an app, a game, a CLI), each judged against that bar by an independent
 reviewer agent outside the run, and tried by the user; each holds up.
+
+## M11: More useful than Claude Code alone (the user's ask, 2026-12-17; next when the project resumes)
+
+Ceres won't beat a person steering Claude Code in real time. It should win when the person can't or won't sit there:
+the same quality for a fraction of their time. The user's effort moves to the start and stays small: the idea, a few
+minutes approving the vision, one or two "try it now" checks, then a finished product.
+
+What changes:
+- **See the vision before the build.** The user approves something concrete, not only a requirements list: screens or a
+  clickable mockup for an app, sample levels for a game, sample output for a tool. How to make it is the agents'
+  choice; the idea asks for it, and the floor in `roles/process.md` changes only with the user's OK.
+- **Try it mid-run.** When a run has a working build it can ask the user to try it: the launcher serves that build on
+  the user's own network only (LAN and Tailscale, like the control room), and the question shows in the control room
+  with a link. No phone alerts (the user's choice, 2026-12-15). The launcher change needs the user's OK when built.
+
+Proven by: the same ideas (at least a web app and one other kind) built twice, once by Ceres and once by the user
+with Claude Code for a fixed time (e.g. two hours). The same outside reviewer, told nothing of which is which,
+judges both against the M10 bar. Recorded for each: the review result, the cost, and the user's own minutes. Ceres
+passes if it matches or beats the review result with a fraction of the user's time. If it doesn't, the records say
+where it falls short.
 
 ## Later: full company scope
 
