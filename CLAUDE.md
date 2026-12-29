@@ -26,10 +26,10 @@ Not this:
 
 # The old attempt
 
-The previous attempt is not in this repo: it survives only in the owner's local copy of the
-old history (`main` up to `3766f12`). It is not what we are building: its design,
+The previous attempt is gone: its history was deleted on 2026-12-29, and only what
+`docs/decisions.md` and `docs/research/` say about it remains. It is not what we are building: its design,
 structure and conventions are not the spec. Borrow a concept only when it fits
-and say in one line what you took and why; treat its code as unvetted.
+and say in one line what you took and why; treat any memory of its code as unvetted.
 
 # Docs
 

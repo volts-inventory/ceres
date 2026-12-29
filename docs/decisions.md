@@ -532,8 +532,8 @@ checking nothing else needed it, `qwen3.6:27b-coding-mxfp8`. `roles/facts.md` no
 ### 2026-12-08: from-scratch is now main
 
 The user made the rebuild the main branch: `main` fast-forwarded from `3766f12`
-(the old attempt's last commit) to `from-scratch`. Since 2026-12-17 that history is only in the owner's local copy
-(the GitHub archive was deleted); this repo starts from one clean commit.
+(the old attempt's last commit) to `from-scratch`. That history was deleted on 2026-12-29 (the GitHub archive
+on 2026-12-17, the last local copy after); this repo starts from one clean commit.
 
 ### 2026-12-08: The control room starts at boot, with no login
 The user: the Mac is a headless server, so nothing should wait for a desktop login. The service moves from
@@ -621,8 +621,8 @@ until a fresh launcher (`launcher.py request` on the run) picks it up. Left alon
   history wouldn't hide it: its 69 pull requests keep the old commits reachable on GitHub. So the old repo was renamed
   `ceres-archive` (private, full history, the old attempt included) and `ceres` starts from one commit of the current
   files, authored with the GitHub noreply address. Commits here use that address from now on.
-- **2026-12-17: `ceres-archive` deleted from GitHub (the user).** The old history now exists only in the owner's local
-  clone (`archive-main`); its pull requests are gone.
+- **2026-12-17: `ceres-archive` deleted from GitHub (the user).** Its pull requests are gone; the last local copy of the
+  old history was deleted on 2026-12-29.
 - **2026-12-17: M11 is "more useful than Claude Code alone" (the user's OK).** Vision approval before the build and
   "try it now" links mid-run, proven against the user building the same idea with Claude Code (`docs/roadmap.md`).
   Not started; the project is paused.
@@ -630,3 +630,7 @@ until a fresh launcher (`launcher.py request` on the run) picks it up. Left alon
   delegation setting, budget top-ups within a user-set reserve, an outside reviewer as a seed role, automatic restarts,
   run-end housekeeping, and agent pre-screening of builds and of the vision. The idea, the vision glance and one feel
   check stay the user's. Each launcher change and the seed role still need the user's OK when built.
+- **2026-12-29: Ceres cleared from the owner's Mac, except this repo (the user).** `ceres-learning` deleted from GitHub
+  (everything adopted is in `learned/`); the data folder (runs, apps, local learning, tokens), old worktrees, Docker
+  images and networks, and every old branch, including `archive-main`, deleted. A restart is `./setup.sh` from this
+  repo; agents begin from `learned/` (practice v32).
